@@ -99,9 +99,26 @@ export function AdminDashboardClient({
   const [enquiries, setEnquiries] = useState<DemoEnquiry[]>(initialEnquiries);
   const [tutors, setTutors] = useState<TutorApplication[]>(initialTutors);
   const [saving, setSaving] = useState(false);
+  const [newlyAddedId, setNewlyAddedId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ type: "ok" | "err"; msg: string } | null>(
     null
   );
+
+  function focusNewItem(domId: string, toastMsg: string) {
+    setNewlyAddedId(domId);
+    showToast("ok", toastMsg);
+    setTimeout(() => {
+      const el = document.getElementById(domId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        const input = el.querySelector("input, textarea") as HTMLElement | null;
+        if (input) input.focus({ preventScroll: true });
+      }
+    }, 80);
+    setTimeout(() => {
+      setNewlyAddedId((curr) => (curr === domId ? null : curr));
+    }, 2800);
+  }
 
   // Enquiries filters
   const [statusFilter, setStatusFilter] = useState<string>("all");
@@ -329,7 +346,10 @@ export function AdminDashboardClient({
                 <button
                   key={t.key}
                   type="button"
-                  onClick={() => setTab(t.key)}
+                  onClick={() => {
+                    setTab(t.key);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
                   className={
                     active
                       ? "inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-classic-gold text-charcoal-ink font-label text-label-md whitespace-nowrap cursor-pointer"
@@ -1293,6 +1313,10 @@ export function AdminDashboardClient({
                         },
                       },
                     });
+                    focusNewItem(
+                      `cms-slide-${newSlide.id}`,
+                      "New carousel slide added below."
+                    );
                   }}
                   className="px-4 py-2 rounded bg-classic-gold text-charcoal-ink font-label text-label-md hover:bg-tertiary-container cursor-pointer"
                 >
@@ -1354,7 +1378,12 @@ export function AdminDashboardClient({
               {cms.homePage.carouselSection.slides.map((slide, sIdx) => (
                 <div
                   key={slide.id}
-                  className="p-4 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-4"
+                  id={`cms-slide-${slide.id}`}
+                  className={`p-4 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-4 transition-all ${
+                    newlyAddedId === `cms-slide-${slide.id}`
+                      ? "ring-2 ring-classic-gold shadow-lg"
+                      : ""
+                  }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-mono-md text-tertiary">
@@ -2021,6 +2050,10 @@ export function AdminDashboardClient({
                         levels: [...cms.coursesPage.levels, newLevel],
                       },
                     });
+                    focusNewItem(
+                      `cms-level-${newLevel.id}`,
+                      "New grade level added below."
+                    );
                   }}
                   className="px-4 py-2 rounded bg-classic-gold text-charcoal-ink font-label text-label-md hover:bg-tertiary-container cursor-pointer"
                 >
@@ -2042,7 +2075,12 @@ export function AdminDashboardClient({
             {cms.coursesPage.levels.map((lvl, lIdx) => (
               <div
                 key={lvl.id}
-                className="bg-surface rounded-xl border border-outline-variant p-6 flex flex-col gap-4"
+                id={`cms-level-${lvl.id}`}
+                className={`bg-surface rounded-xl border border-outline-variant p-6 flex flex-col gap-4 transition-all ${
+                  newlyAddedId === `cms-level-${lvl.id}`
+                    ? "ring-2 ring-classic-gold shadow-lg"
+                    : ""
+                }`}
               >
                 <div className="flex items-center justify-between border-b border-outline-variant pb-3">
                   <h3 className="font-title text-title-lg text-primary">
@@ -2125,6 +2163,7 @@ export function AdminDashboardClient({
                       type="button"
                       onClick={() => {
                         const next = [...cms.coursesPage.levels];
+                        const newSubIdx = next[lIdx].subjects.length;
                         next[lIdx] = {
                           ...next[lIdx],
                           subjects: [
@@ -2136,6 +2175,10 @@ export function AdminDashboardClient({
                           ...cms,
                           coursesPage: { ...cms.coursesPage, levels: next },
                         });
+                        focusNewItem(
+                          `cms-subject-${lvl.id}-${newSubIdx}`,
+                          `New subject added to ${lvl.title}.`
+                        );
                       }}
                       className="text-primary font-label text-label-sm hover:underline cursor-pointer"
                     >
@@ -2146,7 +2189,12 @@ export function AdminDashboardClient({
                   {lvl.subjects.map((sub, sIdx) => (
                     <div
                       key={sIdx}
-                      className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end bg-surface-container-low p-3 rounded border border-outline-variant"
+                      id={`cms-subject-${lvl.id}-${sIdx}`}
+                      className={`grid grid-cols-1 md:grid-cols-12 gap-3 items-end bg-surface-container-low p-3 rounded border border-outline-variant transition-all ${
+                        newlyAddedId === `cms-subject-${lvl.id}-${sIdx}`
+                          ? "ring-2 ring-classic-gold shadow-md"
+                          : ""
+                      }`}
                     >
                       <div className="md:col-span-4">
                         <TextField
@@ -2594,6 +2642,10 @@ export function AdminDashboardClient({
                     ...cms,
                     testimonials: [...cms.testimonials, item],
                   });
+                  focusNewItem(
+                    `cms-story-${item.id}`,
+                    "New testimonial added below."
+                  );
                 }}
                 className="px-4 py-2 rounded bg-classic-gold text-charcoal-ink font-label text-label-md hover:bg-tertiary-container cursor-pointer"
               >
@@ -2604,7 +2656,12 @@ export function AdminDashboardClient({
             {cms.testimonials.map((item, idx) => (
               <div
                 key={item.id}
-                className="bg-surface rounded-xl border border-outline-variant p-6 flex flex-col gap-4"
+                id={`cms-story-${item.id}`}
+                className={`bg-surface rounded-xl border border-outline-variant p-6 flex flex-col gap-4 transition-all ${
+                  newlyAddedId === `cms-story-${item.id}`
+                    ? "ring-2 ring-classic-gold shadow-lg"
+                    : ""
+                }`}
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-mono-md text-tertiary">
