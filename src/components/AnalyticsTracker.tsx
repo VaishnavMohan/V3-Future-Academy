@@ -3,22 +3,51 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
+let fallbackVid = "";
+let fallbackSid = "";
+
 function getIds() {
-  let visitorId = localStorage.getItem("v3_vid");
-  if (!visitorId) {
-    visitorId = `v_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-    localStorage.setItem("v3_vid", visitorId);
+  if (!fallbackVid) {
+    fallbackVid = `v_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   }
-  let sessionId = sessionStorage.getItem("v3_sid");
-  if (!sessionId) {
-    sessionId = `s_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-    sessionStorage.setItem("v3_sid", sessionId);
+  if (!fallbackSid) {
+    fallbackSid = `s_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   }
+
+  let visitorId = fallbackVid;
+  let sessionId = fallbackSid;
+
+  try {
+    const storedVid = window.localStorage.getItem("v3_vid");
+    if (storedVid) {
+      visitorId = storedVid;
+    } else {
+      window.localStorage.setItem("v3_vid", visitorId);
+    }
+  } catch {
+    // Safari private mode / storage blocked fallback
+  }
+
+  try {
+    const storedSid = window.sessionStorage.getItem("v3_sid");
+    if (storedSid) {
+      sessionId = storedSid;
+    } else {
+      window.sessionStorage.setItem("v3_sid", sessionId);
+    }
+  } catch {
+    // Safari private mode / storage blocked fallback
+  }
+
   return { visitorId, sessionId };
 }
 
 function getDevice(): "mobile" | "desktop" {
-  return window.innerWidth < 768 ? "mobile" : "desktop";
+  const isTouchSmall = window.innerWidth < 768;
+  const isMobileUa = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+    navigator.userAgent || ""
+  );
+  return isTouchSmall || isMobileUa ? "mobile" : "desktop";
 }
 
 function getSource(): string {
@@ -41,6 +70,16 @@ function getSource(): string {
   }
 }
 
+function sendTrack(payload: Record<string, unknown>) {
+  const body = JSON.stringify(payload);
+  fetch("/api/analytics", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body,
+    keepalive: true,
+  }).catch(() => {});
+}
+
 export function AnalyticsTracker() {
   const pathname = usePathname();
 
@@ -51,34 +90,44 @@ export function AnalyticsTracker() {
     const device = getDevice();
     const source = getSource();
 
-    fetch("/api/analytics", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        type: "pageview",
-        path: pathname,
-        visitorId,
-        sessionId,
-        device,
-        source,
-      }),
-    }).catch(() => {});
+    sendTrack({
+      type: "pageview",
+      path: pathname,
+      visitorId,
+      sessionId,
+      device,
+      source,
+    });
 
     const interval = setInterval(() => {
-      fetch("/api/analytics", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      if (document.visibilityState === "visible") {
+        sendTrack({
           type: "heartbeat",
           path: pathname,
           visitorId,
           sessionId,
           device,
-        }),
-      }).catch(() => {});
-    }, 35000);
+        });
+      }
+    }, 25000);
 
-    return () => clearInterval(interval);
+    function handleVisibility() {
+      if (document.visibilityState === "visible") {
+        sendTrack({
+          type: "heartbeat",
+          path: pathname,
+          visitorId,
+          sessionId,
+          device,
+        });
+      }
+    }
+
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -110,19 +159,14 @@ export function AnalyticsTracker() {
 
       if (!label) return;
       const { visitorId, sessionId } = getIds();
-      fetch("/api/analytics", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "click",
-          path: pathname,
-          visitorId,
-          sessionId,
-          device: getDevice(),
-          label,
-        }),
-        keepalive: true,
-      }).catch(() => {});
+      sendTrack({
+        type: "click",
+        path: pathname,
+        visitorId,
+        sessionId,
+        device: getDevice(),
+        label,
+      });
     }
 
     document.addEventListener("click", handleClick);

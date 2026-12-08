@@ -1,52 +1,43 @@
 {
-  "totalViews": 63,
+  "totalViews": 0,
   "uniqueVisitors": [
     "v_1796749111462_qi61rr"
   ],
-  "pageViews": {
-    "/contact": 7,
-    "/why-choose-us": 8,
-    "/": 15,
-    "/about": 10,
-    "/teach-with-us": 5,
-    "/courses": 8,
-    "/privacy-policy": 6,
-    "/terms": 4
-  },
-  "ctaClicks": {
-    "Teach With Us": 2,
-    "Book a Free Demo": 2,
-    "WhatsApp Button": 1,
-    "Call Button": 2
-  },
+  "pageViews": {},
+  "ctaClicks": {},
   "devices": {
-    "mobile": 6,
-    "desktop": 57
+    "mobile": 0,
+    "desktop": 0
   },
-  "sources": {
-    "Direct": 63
-  },
+  "sources": {},
   "daily": {
     "2026-12-08": {
       "date": "2026-12-08",
-      "views": 63,
+      "views": 0,
       "uniqueVisitors": [
         "v_1796749111462_qi61rr"
       ],
-      "clicks": 7
+      "clicks": 0,
+      "pageViews": {},
+      "ctaClicks": {},
+      "devices": {
+        "mobile": 0,
+        "desktop": 0
+      },
+      "sources": {}
     }
   },
   "activeSessions": {
-    "s_1796749111538_pkea26": {
-      "path": "/privacy-policy",
-      "lastSeen": 1796755970611,
-      "device": "desktop"
-    },
     "s_1796749111465_f0xqll": {
       "path": "/why-choose-us",
-      "lastSeen": 1796755985437,
+      "lastSeen": 1796756690515,
+      "device": "desktop"
+    },
+    "s_1796749111538_pkea26": {
+      "path": "/privacy-policy",
+      "lastSeen": 1796756690517,
       "device": "desktop"
     }
   },
-  "updatedAt": "2026-12-08T18:53:05.437Z"
+  "updatedAt": "2026-12-08T19:04:50.517Z"
 }

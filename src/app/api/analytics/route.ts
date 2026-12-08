@@ -1,32 +1,36 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAuthenticated } from "@/lib/auth";
 import {
+  aggregateAnalyticsByRange,
+  AnalyticsRange,
   getAnalyticsData,
+  getAnalyticsStorageMode,
   pruneActiveSessions,
   recordAnalyticsEvent,
 } from "@/lib/analytics";
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   const authed = await isAuthenticated();
   if (!authed) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
+  const rangeParam = req.nextUrl.searchParams.get("range") || "weekly";
+  const range: AnalyticsRange =
+    rangeParam === "daily" ||
+    rangeParam === "weekly" ||
+    rangeParam === "monthly" ||
+    rangeParam === "all"
+      ? rangeParam
+      : "weekly";
+
   const data = await getAnalyticsData();
   const activeSessions = pruneActiveSessions(data.activeSessions);
-  const today = new Date().toISOString().slice(0, 10);
-  const todayBucket = data.daily[today] || {
-    date: today,
-    views: 0,
-    uniqueVisitors: [],
-    clicks: 0,
-  };
+  const aggregated = aggregateAnalyticsByRange(data, range);
 
-  const totalClicks = Object.values(data.ctaClicks).reduce((a, b) => a + b, 0);
-
-  // Last 7 days sorted chronologically
-  const last7Days = Array.from({ length: 7 }, (_, i) => {
-    const d = new Date(Date.now() - (6 - i) * 24 * 60 * 60 * 1000)
+  const trendCount = aggregated.trendDays;
+  const trend = Array.from({ length: trendCount }, (_, i) => {
+    const d = new Date(Date.now() - (trendCount - 1 - i) * 24 * 60 * 60 * 1000)
       .toISOString()
       .slice(0, 10);
     const bucket = data.daily[d];
@@ -40,19 +44,18 @@ export async function GET() {
 
   return NextResponse.json(
     {
+      range,
+      storageMode: getAnalyticsStorageMode(),
       liveVisitors: Object.keys(activeSessions).length,
       liveSessions: Object.values(activeSessions),
-      totalUsers: data.uniqueVisitors.length,
-      totalViews: data.totalViews,
-      totalClicks,
-      todayViews: todayBucket.views,
-      todayVisitors: todayBucket.uniqueVisitors.length,
-      todayClicks: todayBucket.clicks,
-      pageViews: data.pageViews,
-      ctaClicks: data.ctaClicks,
-      devices: data.devices,
-      sources: data.sources,
-      last7Days,
+      users: aggregated.users,
+      views: aggregated.views,
+      clicks: aggregated.clicks,
+      pageViews: aggregated.pageViews,
+      ctaClicks: aggregated.ctaClicks,
+      devices: aggregated.devices,
+      sources: aggregated.sources,
+      trend,
       updatedAt: data.updatedAt,
     },
     { headers: { "Cache-Control": "no-store" } }
@@ -72,17 +75,25 @@ export async function POST(req: NextRequest) {
     };
 
     const path = body.path || "/";
-    // Skip tracking admin pages
     if (path.startsWith("/admin")) {
       return NextResponse.json({ ok: true, skipped: true });
     }
+
+    const ua = req.headers.get("user-agent") || "";
+    const isMobileUa = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+      ua
+    );
+    const device =
+      body.device === "mobile" || (body.device !== "desktop" && isMobileUa)
+        ? "mobile"
+        : "desktop";
 
     await recordAnalyticsEvent({
       type: body.type || "pageview",
       path,
       visitorId: body.visitorId || "",
       sessionId: body.sessionId || "",
-      device: body.device === "mobile" ? "mobile" : "desktop",
+      device,
       source: body.source || "Direct",
       label: body.label,
     });
