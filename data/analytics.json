@@ -1,0 +1,52 @@
+{
+  "totalViews": 58,
+  "uniqueVisitors": [
+    "v_1796749111462_qi61rr"
+  ],
+  "pageViews": {
+    "/contact": 7,
+    "/why-choose-us": 8,
+    "/": 15,
+    "/about": 10,
+    "/teach-with-us": 5,
+    "/courses": 8,
+    "/privacy-policy": 3,
+    "/terms": 2
+  },
+  "ctaClicks": {
+    "Teach With Us": 2,
+    "Book a Free Demo": 2,
+    "WhatsApp Button": 1,
+    "Call Button": 2
+  },
+  "devices": {
+    "mobile": 6,
+    "desktop": 52
+  },
+  "sources": {
+    "Direct": 58
+  },
+  "daily": {
+    "2026-12-08": {
+      "date": "2026-12-08",
+      "views": 58,
+      "uniqueVisitors": [
+        "v_1796749111462_qi61rr"
+      ],
+      "clicks": 7
+    }
+  },
+  "activeSessions": {
+    "s_1796749111538_pkea26": {
+      "path": "/privacy-policy",
+      "lastSeen": 1796754153387,
+      "device": "desktop"
+    },
+    "s_1796749111465_f0xqll": {
+      "path": "/why-choose-us",
+      "lastSeen": 1796754125359,
+      "device": "desktop"
+    }
+  },
+  "updatedAt": "2026-12-08T18:22:33.387Z"
+}

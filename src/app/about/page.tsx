@@ -14,7 +14,7 @@ export default async function AboutPage() {
     <div className="min-h-screen flex flex-col">
       <SiteHeader settings={siteSettings} />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-hidden">
         {/* Hero Banner */}
         <section className="bg-deep-academy-navy text-on-primary py-16 lg:py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -13,20 +13,21 @@ export default async function ContactPage() {
     <div className="min-h-screen flex flex-col">
       <SiteHeader settings={siteSettings} ctaHref="#demo-form-section" />
 
-      <main className="flex-1">
-        {/* Hero Banner */}
-        <section className="bg-deep-academy-navy text-on-primary py-14 lg:py-16">
+      <main className="flex-1 overflow-x-hidden">
+        {/* Hero Banner — Soft Ice-Mint Editorial Theme */}
+        <section className="bg-gradient-to-b from-[#E6F6F6] via-[#F4F7FA] to-surface-container-low text-primary pt-12 pb-10 lg:pt-16 lg:pb-12 border-b border-outline-variant/60">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-4xl flex flex-col gap-4">
-              <span className="font-label text-label-md text-tertiary-container uppercase tracking-wider">
+            <div className="max-w-4xl flex flex-col gap-3">
+              <span className="font-label text-label-md text-secondary uppercase tracking-wider">
                 {contactPage.eyebrow}
               </span>
-              <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
+              <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-deep-academy-navy text-balance">
                 {contactPage.title}
               </h1>
-              <p className="font-body text-body-lg text-primary-container text-pretty">
+              <p className="font-body text-body-lg text-on-surface-variant text-pretty">
                 {contactPage.subtitle}
               </p>
+              <div className="w-16 h-1 rounded-full bg-[#3BB3B3] mt-1" />
             </div>
           </div>
         </section>
@@ -146,8 +147,35 @@ export default async function ContactPage() {
                   sourcePage="Contact"
                   submitLabel={contactPage.formSubmitText}
                   successMessage={contactPage.formSuccessText}
-                  helperText="Instant notification sent to our admissions desk."
+                  noteText={contactPage.formNoteText}
+                  gradeOptions={contactPage.gradeOptions}
+                  curriculumOptions={contactPage.curriculumOptions}
+                  subjectOptions={contactPage.subjectOptions}
                 />
+              </div>
+            </div>
+
+            {/* 4 Trust Badges Strip */}
+            <div className="mt-12 rounded-2xl bg-[#E6F6F6]/70 border border-[#3BB3B3]/25 p-4 sm:p-6">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 divide-y md:divide-y-0 md:divide-x divide-outline-variant/50">
+                {contactPage.trustBadges.map((badge, idx) => (
+                  <div
+                    key={idx}
+                    className="flex flex-col items-center text-center gap-2 pt-3 md:pt-0 px-2"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-surface text-deep-academy-navy border border-outline-variant/60 flex items-center justify-center shadow-xs">
+                      <span
+                        className="material-symbols-outlined text-title-lg"
+                        aria-hidden="true"
+                      >
+                        {badge.icon}
+                      </span>
+                    </div>
+                    <span className="font-title text-body-md font-semibold text-deep-academy-navy">
+                      {badge.label}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Crimson_Pro, Merriweather_Sans, Spline_Sans_Mono } from "next/font/google";
+import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import "./globals.css";
 
 const crimsonPro = Crimson_Pro({
@@ -24,7 +25,7 @@ const splineSansMono = Spline_Sans_Mono({
 export const metadata: Metadata = {
   title: "V3 Future Academy — 1-to-1 Online Tutoring | Vision · Values · Victory",
   description:
-    "Personalised 1-to-1 live online mentoring for Grades 1–12 across CBSE, ICSE, IGCSE & State Boards. Book a complimentary 45-minute diagnostic demo.",
+    "Personalised 1-to-1 live online mentoring for Grades 1–12 across CBSE, ICSE, IGCSE & State Boards. Book a complimentary 30-minute diagnostic demo.",
 };
 
 export default function RootLayout({
@@ -43,7 +44,8 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+      <body className="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col overflow-x-hidden">
+        <AnalyticsTracker />
         {children}
       </body>
     </html>

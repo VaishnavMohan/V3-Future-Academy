@@ -4,6 +4,7 @@ export interface SiteSettings {
   logoUrl: string;
   utilityBannerText: string;
   utilityCtaText: string;
+  headerCtaText: string;
   phone: string;
   secondaryPhone?: string;
   whatsappNumber: string;
@@ -215,6 +216,55 @@ export interface ContactPageContent {
   detailsSubtitle: string;
   formSubmitText: string;
   formSuccessText: string;
+  formNoteText: string;
+  gradeOptions: string[];
+  curriculumOptions: string[];
+  subjectOptions: string[];
+  trustBadges: Array<{ icon: string; label: string }>;
+}
+
+export interface TutorPageContent {
+  eyebrow: string;
+  headlinePrefix: string;
+  headlineHighlight: string;
+  subtitle: string;
+  workshopsEyebrow: string;
+  workshopsTitle: string;
+  workshopsSubtitle: string;
+  workshopsImageUrl: string;
+  workshopsImageAlt: string;
+  workshopsCards: Array<{ title: string; body: string }>;
+  communityEyebrow: string;
+  communityTitle: string;
+  communityBody: string;
+  communityCtaText: string;
+  sidebarTitle: string;
+  sidebarBody: string;
+  perks: Array<{ icon: string; title: string; detail: string }>;
+  subjectsList: string[];
+  gradeLevelsList: string[];
+  formSubmitText: string;
+  formSuccessText: string;
+}
+
+export interface TutorApplication {
+  id: string;
+  fullName: string;
+  whatsappNumber: string;
+  email: string;
+  currentLocation: string;
+  qualification: string;
+  subjects: string[];
+  otherSubject?: string;
+  gradeLevels: string[];
+  yearsExperience: string;
+  onlineExperience: string;
+  availability: string;
+  expectedHourlyFee: string;
+  resumeUrl: string;
+  resumeName: string;
+  status: "new" | "shortlisted" | "demo_scheduled" | "hired" | "rejected";
+  createdAt: string;
 }
 
 export interface TestimonialItem {
@@ -232,6 +282,7 @@ export interface CMSData {
   coursesPage: CoursesPageContent;
   whyChooseUsPage: WhyChooseUsPageContent;
   contactPage: ContactPageContent;
+  tutorPage: TutorPageContent;
   testimonials: TestimonialItem[];
   updatedAt: string;
 }
@@ -239,7 +290,10 @@ export interface CMSData {
 export interface DemoEnquiry {
   id: string;
   studentName: string;
+  parentName?: string;
+  studentAge?: string;
   gradeSyllabus: string;
+  curriculum?: string;
   subject: string;
   phone: string;
   preferredTime: string;

@@ -7,93 +7,119 @@ interface SiteFooterProps {
 
 export function SiteFooter({ settings }: SiteFooterProps) {
   const cleanWa = settings.whatsappNumber.replace(/[^0-9]/g, "");
-  const cleanTel = settings.phone.replace(/[^0-9+]/g, "");
 
   return (
     <>
-      <footer className="bg-charcoal-ink text-on-primary pt-12 pb-24 border-t border-mist-blue/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-          <div className="flex flex-col gap-1.5">
-            <span className="font-headline text-title-lg text-on-primary">
-              {settings.brandName}
-            </span>
-            <span className="font-body text-body-sm text-mist-blue">
-              {settings.tagline} · 1-to-1 Live Online Tutoring
-            </span>
+      <footer className="bg-charcoal-ink text-on-primary pt-12 pb-20 border-t border-mist-blue/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+            <div className="flex flex-col gap-1.5">
+              <span className="font-headline italic text-title-lg text-tertiary-container">
+                Learn Better. Grow Brighter. Succeed Together.
+              </span>
+              <span className="font-headline text-title-md text-on-primary">
+                {settings.brandName}
+              </span>
+              <span className="font-body text-body-sm text-mist-blue">
+                {settings.tagline} · 1-to-1 Live Online Tutoring
+              </span>
+            </div>
+            <nav
+              aria-label="Footer navigation"
+              className="flex flex-wrap items-center gap-x-6 gap-y-2.5"
+            >
+              <Link
+                href="/"
+                className="font-body text-body-sm text-primary-container hover:text-on-primary"
+              >
+                Home
+              </Link>
+              <Link
+                href="/about"
+                className="font-body text-body-sm text-primary-container hover:text-on-primary"
+              >
+                About Us
+              </Link>
+              <Link
+                href="/courses"
+                className="font-body text-body-sm text-primary-container hover:text-on-primary"
+              >
+                Academic Levels
+              </Link>
+              <Link
+                href="/why-choose-us"
+                className="font-body text-body-sm text-primary-container hover:text-on-primary"
+              >
+                Why Choose Us
+              </Link>
+              <Link
+                href="/teach-with-us"
+                className="font-body text-body-sm text-primary-container hover:text-on-primary"
+              >
+                Teach With Us
+              </Link>
+              <Link
+                href="/contact"
+                className="font-body text-body-sm text-primary-container hover:text-on-primary"
+              >
+                Contact
+              </Link>
+              <Link
+                href="/privacy-policy"
+                className="font-body text-body-sm text-primary-container hover:text-on-primary"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                href="/terms"
+                className="font-body text-body-sm text-primary-container hover:text-on-primary"
+              >
+                Terms &amp; Conditions
+              </Link>
+              <Link
+                href="/admin"
+                className="font-body text-body-sm text-mist-blue hover:text-tertiary-container"
+              >
+                CMS Admin
+              </Link>
+            </nav>
           </div>
-          <nav
-            aria-label="Footer navigation"
-            className="flex flex-wrap items-center gap-6"
-          >
-            <Link
-              href="/"
-              className="font-body text-body-sm text-primary-container hover:text-on-primary"
-            >
-              Home
-            </Link>
-            <Link
-              href="/about"
-              className="font-body text-body-sm text-primary-container hover:text-on-primary"
-            >
-              About Us
-            </Link>
-            <Link
-              href="/courses"
-              className="font-body text-body-sm text-primary-container hover:text-on-primary"
-            >
-              Academic Levels
-            </Link>
-            <Link
-              href="/why-choose-us"
-              className="font-body text-body-sm text-primary-container hover:text-on-primary"
-            >
-              Why Choose Us
-            </Link>
-            <Link
-              href="/contact"
-              className="font-body text-body-sm text-primary-container hover:text-on-primary"
-            >
-              Book Demo
-            </Link>
-            <Link
-              href="/admin"
-              className="font-body text-body-sm text-mist-blue hover:text-tertiary-container"
-            >
-              CMS Admin
-            </Link>
-          </nav>
-          <p className="font-body text-body-sm text-mist-blue">
-            {settings.copyrightText}
-          </p>
+
+          <div className="pt-6 border-t border-mist-blue/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <p className="font-body text-body-sm text-mist-blue">
+              {settings.copyrightText}
+            </p>
+            <p className="font-body text-body-sm text-primary-container">
+              Made with{" "}
+              <span aria-label="love" className="text-red-400">
+                ❤️
+              </span>{" "}
+              by{" "}
+              <a
+                href="https://vaishnavmohan.tech"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-label text-tertiary-container hover:underline"
+              >
+                Vaishnav
+              </a>
+            </p>
+          </div>
         </div>
       </footer>
 
-      {/* Floating Click-to-Call & WhatsApp Widgets */}
-      <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-3 items-center">
-        <a
-          href={`tel:${cleanTel}`}
-          aria-label="Call V3 Future Academy"
-          title={`Call ${settings.phone}`}
-          className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface text-primary border-2 border-primary shadow-lg transition-transform duration-150 hover:scale-105 hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-        >
-          <span
-            className="material-symbols-outlined text-title-lg"
-            aria-hidden="true"
-          >
-            call
-          </span>
-        </a>
-
+      {/* Floating WhatsApp Widget */}
+      <div className="fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-40">
         <a
           href={`https://wa.me/${cleanWa}`}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
           title="Chat on WhatsApp"
-          className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-deep-academy-navy text-pure-white border-2 border-classic-gold shadow-xl transition-transform duration-150 hover:scale-105 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-classic-gold focus-visible:ring-offset-2"
+          className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-deep-academy-navy text-pure-white border-2 border-classic-gold shadow-xl transition-transform duration-150 hover:scale-105 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-classic-gold focus-visible:ring-offset-2"
         >
           <svg
-            className="w-7 h-7 fill-current"
+            className="w-6 h-6 sm:w-7 sm:h-7 fill-current"
             viewBox="0 0 24 24"
             aria-hidden="true"
           >

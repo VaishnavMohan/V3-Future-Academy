@@ -11,7 +11,7 @@ interface HomeInteractiveClientProps {
 }
 
 export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
-  const { homePage, coursesPage, testimonials, siteSettings } = cms;
+  const { homePage, coursesPage, contactPage, testimonials, siteSettings } = cms;
 
   // Quick Matcher state
   const [qmGrade, setQmGrade] = useState("High School (Grades 6-10)");
@@ -52,26 +52,26 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
   );
 
   return (
-    <main id="top" className="flex-1">
+    <main id="top" className="flex-1 overflow-x-hidden">
       {/* 1. Commanding Deep Navy Editorial Hero */}
-      <section className="bg-deep-academy-navy text-on-primary pt-12 pb-24 lg:pt-16 lg:pb-28 relative">
+      <section className="bg-deep-academy-navy text-on-primary pt-6 pb-16 sm:pt-12 sm:pb-24 lg:pt-16 lg:pb-28 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
             {/* Left Editorial Column */}
-            <div className="lg:col-span-7 flex flex-col gap-6">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-charcoal-ink/50 border border-mist-blue/30 w-fit">
+            <div className="lg:col-span-7 flex flex-col gap-4 sm:gap-6 min-w-0">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-charcoal-ink/50 border border-mist-blue/30 w-fit max-w-full">
                 <span
-                  className="material-symbols-outlined text-tertiary-container text-title-md"
+                  className="material-symbols-outlined text-tertiary-container text-body-md sm:text-title-md shrink-0"
                   aria-hidden="true"
                 >
                   verified
                 </span>
-                <span className="font-label text-label-md text-tertiary-container">
+                <span className="font-label text-[11px] sm:text-label-md text-tertiary-container truncate">
                   {homePage.hero.badgeText}
                 </span>
               </div>
 
-              <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
+              <h1 className="font-display text-[30px] leading-[36px] sm:text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
                 {homePage.hero.headlinePrefix}{" "}
                 <em className="italic text-tertiary-container font-normal">
                   {homePage.hero.headlineHighlight}
@@ -79,14 +79,24 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
                 {homePage.hero.headlineSuffix}
               </h1>
 
-              <p className="font-body text-body-lg text-primary-container max-w-prose text-pretty">
+              {/* Mobile-First Visual Preview (shown right under headline on mobile for an editorial first screen) */}
+              <div className="lg:hidden rounded-xl overflow-hidden border border-mist-blue/30 shadow-lg bg-charcoal-ink">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={homePage.hero.heroImageUrl}
+                  alt={homePage.hero.heroImageAlt}
+                  className="w-full aspect-[16/10] object-cover"
+                />
+              </div>
+
+              <p className="font-body text-body-md sm:text-body-lg text-primary-container max-w-prose text-pretty">
                 {homePage.hero.subheadline}
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
                 <a
                   href="#demo-enquiry"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-classic-gold text-charcoal-ink font-label text-label-lg transition-colors duration-150 hover:bg-tertiary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-classic-gold focus-visible:ring-offset-2"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full sm:rounded bg-classic-gold text-charcoal-ink font-label text-label-md sm:text-label-lg transition-colors duration-150 hover:bg-tertiary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-classic-gold focus-visible:ring-offset-2 min-h-[44px]"
                 >
                   <span>{homePage.hero.primaryCtaText}</span>
                   <span
@@ -99,20 +109,20 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
 
                 <a
                   href="#syllabus-explorer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded border border-mist-blue/50 text-on-primary bg-charcoal-ink/30 font-label text-label-lg transition-colors duration-150 hover:bg-charcoal-ink/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full sm:rounded border border-mist-blue/50 text-on-primary bg-charcoal-ink/30 font-label text-label-md sm:text-label-lg transition-colors duration-150 hover:bg-charcoal-ink/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary min-h-[44px]"
                 >
                   <span>{homePage.hero.secondaryCtaText}</span>
                 </a>
               </div>
 
               {/* Editorial Proof Strip */}
-              <div className="grid grid-cols-3 gap-6 pt-6 mt-2 border-t border-mist-blue/25">
+              <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-4 sm:pt-6 mt-1 border-t border-mist-blue/25">
                 {homePage.hero.stats.map((stat, idx) => (
-                  <div key={idx}>
-                    <p className="font-headline text-headline-md text-tertiary-container tabular-nums">
+                  <div key={idx} className="min-w-0">
+                    <p className="font-headline text-title-md sm:text-headline-md text-tertiary-container tabular-nums truncate">
                       {stat.value}
                     </p>
-                    <p className="font-body text-body-sm text-primary-container">
+                    <p className="font-body text-[11px] sm:text-body-sm text-primary-container leading-tight mt-0.5">
                       {stat.label}
                     </p>
                   </div>
@@ -120,8 +130,8 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
               </div>
             </div>
 
-            {/* Right Layered Editorial Frame */}
-            <div className="lg:col-span-5 relative">
+            {/* Right Layered Editorial Frame (Desktop) */}
+            <div className="hidden lg:block lg:col-span-5 relative">
               <div className="rounded-xl overflow-hidden border border-mist-blue/30 shadow-xl bg-charcoal-ink">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -157,7 +167,7 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
 
       {/* Overlapping Quick Demo Matcher Strip */}
       <section aria-label="Quick tutor matcher" className="bg-surface">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 relative z-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-12 relative z-20">
           <div className="bg-surface rounded-xl border border-outline-variant shadow-lg p-5 sm:p-6">
             <form
               onSubmit={handleQuickMatch}
@@ -925,6 +935,12 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
               <DemoBookingForm
                 key={`${prefillGrade}-${prefillSubject}`}
                 sourcePage="Home"
+                submitLabel={contactPage.formSubmitText}
+                successMessage={contactPage.formSuccessText}
+                noteText={contactPage.formNoteText}
+                gradeOptions={contactPage.gradeOptions}
+                curriculumOptions={contactPage.curriculumOptions}
+                subjectOptions={contactPage.subjectOptions}
                 prefillGrade={prefillGrade}
                 prefillSubject={prefillSubject}
               />

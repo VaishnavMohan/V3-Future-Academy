@@ -6,13 +6,14 @@ export const DEFAULT_CMS_DATA: CMSData = {
     tagline: "Vision · Values · Victory",
     logoUrl: "/images/logo.png",
     utilityBannerText:
-      "Admissions Open 2026–27 · 1-to-1 Live Online Mentoring for CBSE, ICSE, IGCSE & State Boards",
-    utilityCtaText: "Claim 45-Min Free Trial →",
-    phone: "00965 65910346",
-    secondaryPhone: "0091 9544662254",
+      "1-to-1 Online Tuition (KG–12th) · V3 Bloom (KG School) · V3 Noor (Quran Learning)",
+    utilityCtaText: "Book 1-to-1 Tuition Demo →",
+    headerCtaText: "Book a Free Demo",
+    phone: "+965 6591 0346",
+    secondaryPhone: "+91 95446 62254",
     whatsappNumber: "96565910346",
     email: "v3futureacademy@gmail.com",
-    operatingHours: "Mon – Sat · 9:00 AM – 8:30 PM IST",
+    operatingHours: "Sunday – Thursday: 9:00 AM – 9:00 PM",
     copyrightText: "© 2026 V3 Future Academy. All rights reserved.",
     socialLinks: {
       instagram:
@@ -23,49 +24,48 @@ export const DEFAULT_CMS_DATA: CMSData = {
   },
   homePage: {
     hero: {
-      badgeText: "Dedicated 1-to-1 Subject Mentors · Grades 1–12",
-      headlinePrefix: "Personalised",
-      headlineHighlight: "1-to-1 Mentoring",
-      headlineSuffix: "Built Around Your Child",
+      badgeText: "Vision • Values • Victory · KG to Grade 12",
+      headlinePrefix: "Personalized",
+      headlineHighlight: "Online Learning",
+      headlineSuffix: "That Shapes Tomorrow’s Scholars",
       subheadline:
-        "Every student thinks at a different rhythm. V3 Future Academy pairs your child with a vetted subject specialist who adapts every lesson to their school syllabus, pace, and board exam goals.",
-      primaryCtaText: "Book a Free Demo",
-      secondaryCtaText: "Explore Academic Levels",
-      heroImageUrl:
-        "https://lh3.googleusercontent.com/aida/ALJJyrAJ7OnTAgEZ1jy-OmhwB6Zs1-X3Y0rmTaA9b--J9RSWOb6zvIGCInM2S-25_CIerWiNlrzRy8ilQJR_pOhCnQptzkJEF9q2xWL0DotwTufssxmjA_PGc9G9gtUpr9o4CtLHxWYjsbJ0WOzaE4PZT99SEgyo8CvOEpyXlN7kLae-lJUcdP3K8hp40h6O8Wy5wZvx_vNmNhvASYaZU0_NoSyGmtA-3ZBzIxgFZSHemRPIgF1762vG818qNAwzSj4H",
+        "Guided exclusively by our dedicated team of qualified mentors and online tutors, we offer 1-to-1 live tuition from Kindergarten to Grade 12, joyful early childhood schooling with V3 Bloom, and structured Quran learning through V3 Noor.",
+      primaryCtaText: "Book 1-to-1 Tuition Demo",
+      secondaryCtaText: "Explore Programs",
+      heroImageUrl: "/images/hero-tuition.jpg",
       heroImageAlt:
         "V3 Future Academy mentor guiding a student live 1-to-1 online",
-      floatingCardTitle: "Live 1-to-1 on Google Meet",
-      floatingCardSubtitle: "Direct mentor-student video sessions",
+      floatingCardTitle: "100% 1-on-1 Live Tuition",
+      floatingCardSubtitle: "India, Kuwait, GCC & Worldwide",
       stats: [
-        { value: "1 : 1", label: "Individual Attention" },
-        { value: "45 min", label: "Free Diagnostic Trial" },
-        { value: "Weekly", label: "Parent Progress Sync" },
+        { value: "100% 1-on-1", label: "Undivided Mentor Attention" },
+        { value: "KG – 12th", label: "All Major Global Syllabi" },
+        { value: "Global", label: "India, GCC & Worldwide" },
       ],
     },
     liveClassroom: {
       eyebrow: "1-to-1 Online Tutoring Model",
-      title: "How Your Free 45-Min Google Meet Demo Works",
+      title: "How Your Free 30-Min Google Meet Demo Works",
       subtitle:
         "No apps to install. Join your dedicated mentor on Google Meet from any laptop or tablet.",
       badgeText: "Mentor + Student + Parent",
       agendaItems: [
         {
-          time: "0–10 MIN",
+          time: "0–5 MIN",
           shortTitle: "Warm Intro",
           tag: "PART 01 · COMFORT & SYLLABUS CHECK",
           title: "Getting to Know Your Child's Learning Style",
           body: "The mentor greets your child on Google Meet, reviews their current school chapters and board syllabus, and builds an easy, pressure-free rapport.",
         },
         {
-          time: "10–35 MIN",
+          time: "5–20 MIN",
           shortTitle: "1-to-1 Lesson",
           tag: "PART 02 · LIVE 1-TO-1 CONCEPT LESSON",
           title: "Experience Personalized Teaching First-Hand",
           body: "Using live Google Meet screen sharing, the tutor walks through a key topic at your child's pace, clearing doubts on the spot without any batch rush.",
         },
         {
-          time: "35–45 MIN",
+          time: "20–30 MIN",
           shortTitle: "Study Plan",
           tag: "PART 03 · PARENT ROADMAP & SCHEDULE",
           title: "Custom Study Plan & Weekly Timings",
@@ -87,10 +87,9 @@ export const DEFAULT_CMS_DATA: CMSData = {
       title: "Why Discerning Parents Choose 1-to-1 Mentorship",
       subtitle:
         "Built on Vision, Values, and Victory—every lesson combines subject depth with calm, individual attention.",
-      tallCardImageUrl:
-        "https://lh3.googleusercontent.com/aida/ALJJyrD8KWyWpnHkGJeXnvDt6BTKdFQt3ZWDkG_CifXYoLemySnC8KfNjIC2LdkuOBXb2KeZdG1-r2kB4dXHVXbZpgk7ij-nLfFm22Xes52QokNTBlLuvY8jw4y0tq54lTOirPoOMu27JWsESpdLIbZiGgWR-zeE2dKy7Kcmo2pNWHLTAXl5kpGQaShT-Z6NdB2WRbKWNaQCOyzktGqzr4x148MjIwdYa0yy7N_3exsCuOROTmdhYCzOOeARgWRVjg",
+      tallCardImageUrl: "/images/about-mentorship.jpg",
       tallCardImageAlt:
-        "Experienced V3 Future Academy mentor teaching mathematics on a tablet",
+        "V3 Future Academy mentor guiding a student with personalized attention",
       tallCardBadge: "Vetted Educators",
       tallCardTitle: "Qualified Subject Mentors",
       tallCardBody:
@@ -126,7 +125,7 @@ export const DEFAULT_CMS_DATA: CMSData = {
         },
         {
           num: "02",
-          title: "45-Min Free Demo",
+          title: "30-Min Free Demo",
           body: "Your child meets a matched tutor live 1-to-1 to test comfort and teaching fit.",
         },
         {
@@ -142,10 +141,9 @@ export const DEFAULT_CMS_DATA: CMSData = {
       ],
     },
     storiesSection: {
-      imageUrl:
-        "https://lh3.googleusercontent.com/aida/ALJJyrDpH2kQhIWDifE5ni_9mKWS5MYXev1Jv6Eb4Zua-wsuQXdZwZ3HUjH7pNbKfbXNYGS-k75OPthgj_2RCN-2B8Mv87y9Tvc2idhH7SyLzZO4dYbNBnajePlCUDKbv0AqnZ-4jac9rD9pX_1c8cofav9l4ZNKNrsKBitms8sJ2bDaHATKhczsOnyjAr_kiTCO6NDkZdJGcaUGbHqOtVltQpPnGU66lG5MOPMH-FCpVgYPpuJ-CAxR_h5TUqDGHxr4oA",
+      imageUrl: "/images/workshops-training.jpg",
       imageAlt:
-        "Parent and student reviewing weekly academic progress together at home",
+        "V3 Future Academy interactive workshops and teacher training session",
     },
     carouselSection: {
       eyebrow: "Signature Academy Programs",
@@ -201,12 +199,29 @@ export const DEFAULT_CMS_DATA: CMSData = {
             "Weekly Parent Progress Sync",
             "Past-Paper & Mock Drills",
           ],
-          imageUrl:
-            "https://lh3.googleusercontent.com/aida/ALJJyrAJ7OnTAgEZ1jy-OmhwB6Zs1-X3Y0rmTaA9b--J9RSWOb6zvIGCInM2S-25_CIerWiNlrzRy8ilQJR_pOhCnQptzkJEF9q2xWL0DotwTufssxmjA_PGc9G9gtUpr9o4CtLHxWYjsbJ0WOzaE4PZT99SEgyo8CvOEpyXlN7kLae-lJUcdP3K8hp40h6O8Wy5wZvx_vNmNhvASYaZU0_NoSyGmtA-3ZBzIxgFZSHemRPIgF1762vG818qNAwzSj4H",
+          imageUrl: "/images/hero-tuition.jpg",
           imageAlt: "V3 Future Academy 1-to-1 School Mentoring",
           ctaText: "Book School Demo",
-          prefillProgram: "High School (Grades 6-10)",
-          prefillSubject: "Mathematics & Science",
+          prefillProgram: "Grade 8",
+          prefillSubject: "Mathematics",
+        },
+        {
+          id: "slide-workshops",
+          badge: "TEACHER EXCELLENCE",
+          title: "Interactive Workshops & Mentor Training",
+          subtitle: "Continuous Upskilling · Engaging Pedagogy",
+          description:
+            "Our educators undergo regular interactive learning workshops so every online session stays engaging, structured, and student-friendly.",
+          highlights: [
+            "Interactive Learning Methods",
+            "Vetted Subject Specialists",
+            "Consistent Quality Reviews",
+          ],
+          imageUrl: "/images/workshops-training.jpg",
+          imageAlt: "V3 Future Academy Workshops & Teacher Training",
+          ctaText: "Meet Our Mentors",
+          prefillProgram: "Grade 10",
+          prefillSubject: "Science",
         },
       ],
     },
@@ -221,8 +236,8 @@ export const DEFAULT_CMS_DATA: CMSData = {
         subtitle: "Nursery · LKG · UKG (Ages 3.5 – 6 Years)",
         description:
           "Young children thrive on warmth, rhythm, and curiosity—not long lectures. V3 Bloom runs short, joyful 30–35 minute sessions with tactile home kits and gentle 1-to-1 or micro-pod mentorship.",
-        imageUrl: "/images/v3-bloom.jpg",
-        imageAlt: "V3 Bloom Online KG School poster",
+        imageUrl: "/images/v3-bloom-live.jpg",
+        imageAlt: "V3 Bloom Online KG School live session",
         sessionFormat: "30–35 Min Joyful Sessions · Parent-Friendly Schedule",
         pillars: [
           {
@@ -250,8 +265,8 @@ export const DEFAULT_CMS_DATA: CMSData = {
         subtitle: "Noorani Qaida · Tajweed · Memorisation",
         description:
           "Structured, respectful 1-to-1 online Quran instruction with certified tutors who nurture both accurate recitation and love for learning.",
-        imageUrl: "/images/v3-noor.jpg",
-        imageAlt: "V3 Noor 1-to-1 Quran Classes poster",
+        imageUrl: "/images/v3-noor-live.jpg",
+        imageAlt: "V3 Noor 1-to-1 Quran Classes live session",
         sessionFormat: "1-to-1 Live Sessions · Flexible Gulf & IST Slots",
         pillars: [
           {
@@ -276,77 +291,77 @@ export const DEFAULT_CMS_DATA: CMSData = {
     },
     demoSection: {
       eyebrow: "Free 1-to-1 Trial Class",
-      title: "Schedule Your Child's Complimentary Demo",
+      title: "Book Your Free Demo Class",
       subtitle:
-        "Experience our teaching style first-hand before committing. No payment details required.",
+        "Discover a better way to learn. Experience our online teaching before you enrol!",
       bullets: [
-        "45-minute live 1-to-1 diagnostic session",
-        "Personalized study roadmap for parents",
-        "Instant WhatsApp slot confirmation",
+        "Experienced Teachers & 1-to-1 Mentors",
+        "Live Online Classes on Google Meet",
+        "Multiple Curricula (CBSE, ICSE, IGCSE, State, KG & Quran)",
       ],
     },
   },
   aboutPage: {
-    eyebrow: "About V3 Future Academy",
-    headlinePrefix: "Built on",
-    headlineHighlight: "Vision, Values & Victory",
+    eyebrow: "Who We Are & What We Stand For",
+    headlinePrefix: "About",
+    headlineHighlight: "V3 Future Academy",
     subtitle:
-      "We founded V3 Future Academy to give every learner what crowded classrooms cannot: a patient, dedicated mentor who understands how they think and guides them to steady academic confidence.",
-    pillarsEyebrow: "Our Founding Philosophy",
-    pillarsTitle: "The Three Pillars Behind Every Lesson",
-    imageUrl:
-      "https://lh3.googleusercontent.com/aida/ALJJyrD8KWyWpnHkGJeXnvDt6BTKdFQt3ZWDkG_CifXYoLemySnC8KfNjIC2LdkuOBXb2KeZdG1-r2kB4dXHVXbZpgk7ij-nLfFm22Xes52QokNTBlLuvY8jw4y0tq54lTOirPoOMu27JWsESpdLIbZiGgWR-zeE2dKy7Kcmo2pNWHLTAXl5kpGQaShT-Z6NdB2WRbKWNaQCOyzktGqzr4x148MjIwdYa0yy7N_3exsCuOROTmdhYCzOOeARgWRVjg",
-    imageAlt: "V3 Future Academy mentor preparing a personalized lesson",
+      "V3 Future Academy is a student-centered online learning institution founded on the motto VISION, VALUES, VICTORY. Led exclusively by caring qualified mentors and online tutors, we combine individualized 1-on-1 mentorship with structured curriculum design across India, Kuwait, the GCC, and global time zones.",
+    pillarsEyebrow: "Our Vision & Guiding Principles",
+    pillarsTitle: "Our Vision: Vision, Values, Victory",
+    imageUrl: "/images/about-mentorship.jpg",
+    imageAlt: "V3 Future Academy mentor guiding a student",
     pillars: [
       {
         key: "vision",
-        label: "1. Vision",
-        tag: "PILLAR 01 · VISION",
-        title: "Clarity Over Rote Memorization",
-        body: 'Our vision is to nurture independent thinkers who understand the "why" behind every formula and concept, preparing them for school boards and lifelong curiosity alike.',
+        label: "Principle I · Vision",
+        tag: "PRINCIPLE I · VISION",
+        title: "Accessible, Personalized Online Education",
+        body: "Empowering learners with accessible, personalized online education that sparks independent thinking, conceptual clarity, and readiness for a rapidly evolving world.",
       },
       {
         key: "values",
-        label: "2. Values",
-        tag: "PILLAR 02 · VALUES",
-        title: "Patience, Integrity & Respect",
-        body: "Every student learns without judgement. Our mentors listen closely, adapt to individual learning speeds, and keep parents informed with honest, constructive feedback.",
+        label: "Principle II · Values",
+        tag: "PRINCIPLE II · VALUES",
+        title: "Honesty, Empathy, Patience & Discipline",
+        body: "Cultivating honesty, empathy, patience, respect, and disciplined study habits—ensuring academic growth goes hand in hand with noble character.",
       },
       {
         key: "victory",
-        label: "3. Victory",
-        tag: "PILLAR 03 · VICTORY",
-        title: "Measurable Confidence & Results",
-        body: "Through structured revision plans, timed mock papers, and targeted doubt clearing, students walk into exams calm, prepared, and proud of their progress.",
+        label: "Principle III · Victory",
+        tag: "PRINCIPLE III · VICTORY",
+        title: "Academic Triumph & Holistic Progress",
+        body: "Celebrating academic triumph, self-confidence, and holistic progress—helping every student overcome learning hurdles and reach their highest scholastic milestones.",
       },
     ],
-    methodologyEyebrow: "Teaching Methodology",
-    methodologyTitle: "Our 4-Stage Mentor Selection & Quality Standard",
+    methodologyEyebrow: "The V3 Standard",
+    methodologyTitle: "Why Families Choose V3 Future Academy",
     stages: [
       {
-        stage: "STAGE 01",
-        title: "Subject Depth Screening",
-        body: "Tutors complete syllabus-specific assessments across CBSE, ICSE, and Higher Secondary boards.",
+        stage: "01 · MAPPING",
+        title: "Diagnostic Skill Mapping",
+        body: "Initial assessment identifies conceptual gaps to build a customized study roadmap.",
       },
       {
-        stage: "STAGE 02",
-        title: "Live Demo Evaluation",
-        body: "Academic leads evaluate clarity, Google Meet screen-sharing flow, and patience during a simulated 1-to-1 class.",
+        stage: "02 · MENTORS",
+        title: "Dedicated Qualified Mentors",
+        body: "Carefully selected qualified educators trained in child psychology and interactive digital tools.",
       },
       {
-        stage: "STAGE 03",
-        title: "Diagnostic First Lesson",
-        body: "Every new student starts with a gentle baseline check to spot foundational gaps early.",
+        stage: "03 · FEEDBACK",
+        title: "Regular Parent Feedback",
+        body: "Structured progress updates and periodic assessments keep parents informed.",
       },
       {
-        stage: "STAGE 04",
-        title: "Ongoing Parent Reviews",
-        body: "Fortnightly progress summaries ensure families see measurable improvement before exams.",
+        stage: "04 · SCHEDULING",
+        title: "Flexible Global Scheduling",
+        body: "Convenient morning, after-school, and weekend slots tailored to your family's time zone.",
       },
     ],
-    ctaTitle: "Ready to Meet Your Child's Mentor?",
-    ctaSubtitle: "Book a complimentary 45-minute 1-to-1 demo session today.",
-    ctaButtonText: "Book a Free Demo",
+    ctaTitle: "Schedule a Complimentary 1-to-1 Tuition Demo",
+    ctaSubtitle:
+      "Experience our personalized one-on-one subject tutoring firsthand and receive a tailored academic roadmap.",
+    ctaButtonText: "Book 1-to-1 Tuition Demo",
   },
   coursesPage: {
     eyebrow: "Courses & Academic Levels",
@@ -464,7 +479,7 @@ export const DEFAULT_CMS_DATA: CMSData = {
       {
         step: "STEP 02",
         title: "Free 1-to-1 Trial",
-        body: "Attend a 45-minute live diagnostic lesson with a matched subject mentor.",
+        body: "Attend a 30-minute live diagnostic lesson with a matched subject mentor.",
       },
       {
         step: "STEP 03",
@@ -537,40 +552,161 @@ export const DEFAULT_CMS_DATA: CMSData = {
     ],
   },
   contactPage: {
-    eyebrow: "Contact & Demo Enquiry",
-    title: "Book Your Free 45-Min 1-to-1 Demo",
+    eyebrow: "Book Your Free Demo Class",
+    title: "Book Your Free Demo Class",
     subtitle:
-      "Share your child's details below or reach our academic coordinators directly via phone or WhatsApp.",
+      "Discover a better way to learn. Experience our online teaching before you enrol!",
     detailsTitle: "Official Contact Details",
     detailsSubtitle: "Instant support for parents and students.",
-    formSubmitText: "Request Free Demo",
+    formSubmitText: "Submit Demo Request",
     formSuccessText:
-      "Thank you! Your demo enquiry is saved and our coordinator will confirm your slot on WhatsApp shortly.",
+      "Thank you for choosing V3 Future Academy. Our team will contact you shortly to confirm your demo class.",
+    formNoteText:
+      "Thank you for choosing V3 Future Academy. Our team will contact you shortly to confirm your demo class.",
+    gradeOptions: [
+      "V3 Bloom (Online KG School)",
+      "V3 Noor (Quran Classes)",
+      "Grade 1",
+      "Grade 2",
+      "Grade 3",
+      "Grade 4",
+      "Grade 5",
+      "Grade 6",
+      "Grade 7",
+      "Grade 8",
+      "Grade 9",
+      "Grade 10",
+      "Grade 11",
+      "Grade 12",
+    ],
+    curriculumOptions: [
+      "CBSE",
+      "ICSE",
+      "IGCSE / Cambridge",
+      "State Board",
+      "IB",
+      "V3 Bloom (Early Years KG)",
+      "V3 Noor (Quran & Tajweed)",
+    ],
+    subjectOptions: [
+      "Mathematics",
+      "Science",
+      "Physics & Chemistry",
+      "English",
+      "Social Science",
+      "Computer Science",
+      "Accountancy & Economics",
+      "Phonics, Numeracy & Early Years",
+      "Tajweed, Recitation & Memorisation",
+      "All Subjects",
+    ],
+    trustBadges: [
+      { icon: "school", label: "Experienced Teachers" },
+      { icon: "live_tv", label: "Live Online Classes" },
+      { icon: "menu_book", label: "Multiple Curricula" },
+      { icon: "volunteer_activism", label: "Personal Attention" },
+    ],
+  },
+  tutorPage: {
+    eyebrow: "Educator Empowerment & Careers · Join Our Faculty",
+    headlinePrefix: "Workshops & Teaching Careers at",
+    headlineHighlight: "V3 Future Academy",
+    subtitle:
+      "Career-readiness workshops open to everyone who wishes to participate, alongside rewarding work-from-home 1-to-1 teaching opportunities for qualified tutors.",
+    workshopsEyebrow: "Open Educator Training",
+    workshopsTitle: "Workshops for Online Tutors",
+    workshopsSubtitle:
+      "Open-to-all practical training workshops for aspiring and practicing educators—covering interactive digital tools, AI productivity, ATS-friendly educator CVs, and high-converting demo classes.",
+    workshopsImageUrl: "/images/workshops-training.jpg",
+    workshopsImageAlt: "V3 Future Academy Workshops & Teacher Training",
+    workshopsCards: [
+      {
+        title: "Interactive Online Teaching Tools",
+        body: "Hands-on training in digital whiteboards, screen annotation, visual lesson slides, and interactive quiz platforms.",
+      },
+      {
+        title: "AI Productivity & Demo Mastery",
+        body: "Using AI tools responsibly to prepare custom worksheets, structure demo classes, and craft ATS-friendly educator CVs.",
+      },
+      {
+        title: "Digital Classroom Engagement",
+        body: "Student-centered communication strategies, pacing techniques for 1-to-1 sessions, and effective parent progress reporting.",
+      },
+    ],
+    communityEyebrow: "Educator Network & Updates",
+    communityTitle: "V3 Tutor Connect",
+    communityBody:
+      "Our dedicated WhatsApp educator community sharing upcoming workshop schedules, online teaching tips, and academic announcements for tutors.",
+    communityCtaText: "Join Workshop Updates",
+    sidebarTitle: "Why Tutors Love Mentoring Here",
+    sidebarBody:
+      "Focus on what you do best—teaching—while our academic coordinators handle student matching, scheduling, and parent communication.",
+    perks: [
+      {
+        icon: "video_call",
+        title: "Pure 1-to-1 Mentoring",
+        detail: "No chaotic 40-student batches—build real academic impact.",
+      },
+      {
+        icon: "schedule",
+        title: "Flexible Remote Hours",
+        detail: "Teach from home across morning, evening, or weekend slots.",
+      },
+      {
+        icon: "payments",
+        title: "Transparent Hourly Pay",
+        detail: "Competitive per-hour compensation aligned to your expertise.",
+      },
+      {
+        icon: "public",
+        title: "Global Student Base",
+        detail: "Mentor motivated learners across India, Kuwait, and the Gulf.",
+      },
+    ],
+    subjectsList: [
+      "English",
+      "Mathematics",
+      "Science",
+      "Social Science",
+      "Computer Science",
+      "Quran / Tajweed",
+      "All Subjects",
+    ],
+    gradeLevelsList: [
+      "KG",
+      "Grades 1 - 5",
+      "Grades 6 - 8",
+      "Grades 9 - 10",
+      "Grades 11 - 12",
+    ],
+    formSubmitText: "Submit Tutor Application",
+    formSuccessText:
+      "Thank you for applying to V3 Future Academy! Our academic team will review your CV and contact shortlisted candidates for a demo class.",
   },
   testimonials: [
     {
       id: "story-1",
       quote:
-        "“Before joining V3 Future Academy, my son hesitated to ask questions in his tuition batch. With his 1-to-1 mentor, his Grade 10 Mathematics score jumped from 68% to 91% in two terms.”",
-      author: "Meenakshi Iyer",
-      role: "Parent of Grade 10 CBSE Student · Bengaluru",
-      pillLabel: "Meenakshi · Grade 10",
+        "“The 1-to-1 Mathematics and Science sessions transformed my son's confidence in Grade 9. His tutor adapts every lesson to his pace and shares clear monthly progress updates.”",
+      author: "Fathima Asharaf",
+      role: "Parent of Grade 9 Student • Kuwait",
+      pillLabel: "Fathima · Grade 9",
     },
     {
       id: "story-2",
       quote:
-        "“The flexible evening timings let me balance school practicals and Physics numericals without burnout. My tutor walked me through every past board paper step by step.”",
-      author: "Rohan Kulkarni",
-      role: "Grade 12 Science Student · Pune",
-      pillLabel: "Rohan · Grade 12",
+        "“V3 Bloom made my 4-year-old daughter fall in love with phonics and numbers! Her teacher is so warm, energetic, and creative—every class feels like joyful discovery.”",
+      author: "Reshma Nair",
+      role: "Parent of V3 Bloom Learner • India",
+      pillLabel: "Reshma · V3 Bloom",
     },
     {
       id: "story-3",
       quote:
-        "“Having a dedicated mentor who sends us weekly topic updates gives complete peace of mind. Ananya actually looks forward to her Science and English sessions now.”",
-      author: "Deepika Deshmukh",
-      role: "Parent of Grade 8 ICSE Student · Hyderabad",
-      pillLabel: "Ananya · Grade 8",
+        "“Through V3 Noor, both of my children have improved their Tajweed pronunciation tremendously. Having patient, dedicated qualified mentors at flexible evening timings is wonderful.”",
+      author: "Mariyam Kareem",
+      role: "Parent of V3 Noor Learners • UAE",
+      pillLabel: "Mariyam · V3 Noor",
     },
   ],
   updatedAt: new Date().toISOString(),

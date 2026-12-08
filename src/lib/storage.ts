@@ -1,18 +1,21 @@
 import { promises as fs } from "fs";
 import path from "path";
-import { CMSData, DemoEnquiry } from "./cms-types";
+import { CMSData, DemoEnquiry, TutorApplication } from "./cms-types";
 import { DEFAULT_CMS_DATA } from "./default-cms";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const CMS_FILE = path.join(DATA_DIR, "cms-data.json");
 const ENQUIRIES_FILE = path.join(DATA_DIR, "enquiries.json");
+const TUTORS_FILE = path.join(DATA_DIR, "tutor-applications.json");
 
 const CMS_KV_KEY = "v3_academy:cms_data";
 const ENQUIRIES_KV_KEY = "v3_academy:enquiries";
+const TUTORS_KV_KEY = "v3_academy:tutor_applications";
 
 // In-memory fallback for ephemeral serverless environments without KV configured
 let memoryCmsCache: CMSData | null = null;
 let memoryEnquiriesCache: DemoEnquiry[] | null = null;
+let memoryTutorsCache: TutorApplication[] | null = null;
 
 function getKvConfig() {
   const url =
@@ -132,6 +135,34 @@ function mergeWithDefaults(parsed: Partial<CMSData>): CMSData {
     contactPage: {
       ...DEFAULT_CMS_DATA.contactPage,
       ...(parsed.contactPage || {}),
+      gradeOptions: Array.isArray(parsed.contactPage?.gradeOptions)
+        ? parsed.contactPage.gradeOptions
+        : DEFAULT_CMS_DATA.contactPage.gradeOptions,
+      curriculumOptions: Array.isArray(parsed.contactPage?.curriculumOptions)
+        ? parsed.contactPage.curriculumOptions
+        : DEFAULT_CMS_DATA.contactPage.curriculumOptions,
+      subjectOptions: Array.isArray(parsed.contactPage?.subjectOptions)
+        ? parsed.contactPage.subjectOptions
+        : DEFAULT_CMS_DATA.contactPage.subjectOptions,
+      trustBadges: Array.isArray(parsed.contactPage?.trustBadges)
+        ? parsed.contactPage.trustBadges
+        : DEFAULT_CMS_DATA.contactPage.trustBadges,
+    },
+    tutorPage: {
+      ...DEFAULT_CMS_DATA.tutorPage,
+      ...(parsed.tutorPage || {}),
+      workshopsCards: Array.isArray(parsed.tutorPage?.workshopsCards)
+        ? parsed.tutorPage.workshopsCards
+        : DEFAULT_CMS_DATA.tutorPage.workshopsCards,
+      perks: Array.isArray(parsed.tutorPage?.perks)
+        ? parsed.tutorPage.perks
+        : DEFAULT_CMS_DATA.tutorPage.perks,
+      subjectsList: Array.isArray(parsed.tutorPage?.subjectsList)
+        ? parsed.tutorPage.subjectsList
+        : DEFAULT_CMS_DATA.tutorPage.subjectsList,
+      gradeLevelsList: Array.isArray(parsed.tutorPage?.gradeLevelsList)
+        ? parsed.tutorPage.gradeLevelsList
+        : DEFAULT_CMS_DATA.tutorPage.gradeLevelsList,
     },
     testimonials: Array.isArray(parsed.testimonials)
       ? parsed.testimonials
@@ -248,4 +279,52 @@ export async function addEnquiry(
 
 export function getStorageMode(): "kv" | "local-file" {
   return getKvConfig() ? "kv" : "local-file";
+}
+
+export async function getTutorApplications(): Promise<TutorApplication[]> {
+  const kvData = await kvGet<TutorApplication[]>(TUTORS_KV_KEY);
+  if (kvData) return kvData;
+
+  try {
+    const raw = await fs.readFile(TUTORS_FILE, "utf-8");
+    const parsed = JSON.parse(raw) as TutorApplication[];
+    memoryTutorsCache = parsed;
+    return parsed;
+  } catch {
+    if (memoryTutorsCache) return memoryTutorsCache;
+    return [];
+  }
+}
+
+export async function saveTutorApplications(
+  apps: TutorApplication[]
+): Promise<{ ok: boolean; storage: "kv" | "file" | "memory" }> {
+  memoryTutorsCache = apps;
+
+  if (getKvConfig()) {
+    const saved = await kvSet(TUTORS_KV_KEY, apps);
+    if (saved) return { ok: true, storage: "kv" };
+  }
+
+  try {
+    await ensureDataDir();
+    await fs.writeFile(TUTORS_FILE, JSON.stringify(apps, null, 2), "utf-8");
+    return { ok: true, storage: "file" };
+  } catch {
+    return { ok: true, storage: "memory" };
+  }
+}
+
+export async function addTutorApplication(
+  input: Omit<TutorApplication, "id" | "status" | "createdAt">
+): Promise<TutorApplication> {
+  const existing = await getTutorApplications();
+  const newItem: TutorApplication = {
+    ...input,
+    id: `tut_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+    status: "new",
+    createdAt: new Date().toISOString(),
+  };
+  await saveTutorApplications([newItem, ...existing]);
+  return newItem;
 }

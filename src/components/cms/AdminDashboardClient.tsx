@@ -9,22 +9,28 @@ import {
   CourseLevel,
   DemoEnquiry,
   TestimonialItem,
+  TutorApplication,
 } from "@/lib/cms-types";
+import { AnalyticsTab } from "./AnalyticsTab";
 import { ImageField } from "./ImageField";
 
 interface AdminDashboardClientProps {
   initialCms: CMSData;
   initialEnquiries: DemoEnquiry[];
+  initialTutors: TutorApplication[];
   storageMode: "kv" | "local-file";
 }
 
 type TabKey =
+  | "analytics"
   | "enquiries"
+  | "tutors"
   | "site"
   | "home"
   | "about"
   | "courses"
   | "why"
+  | "teachPage"
   | "contact"
   | "testimonials";
 
@@ -84,12 +90,14 @@ function TextAreaField({
 export function AdminDashboardClient({
   initialCms,
   initialEnquiries,
+  initialTutors,
   storageMode,
 }: AdminDashboardClientProps) {
   const router = useRouter();
   const [tab, setTab] = useState<TabKey>("enquiries");
   const [cms, setCms] = useState<CMSData>(initialCms);
   const [enquiries, setEnquiries] = useState<DemoEnquiry[]>(initialEnquiries);
+  const [tutors, setTutors] = useState<TutorApplication[]>(initialTutors);
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState<{ type: "ok" | "err"; msg: string } | null>(
     null
@@ -193,9 +201,12 @@ export function AdminDashboardClient({
   function exportCsv() {
     const headers = [
       "Student Name",
-      "Grade/Syllabus",
+      "Parent/Guardian",
+      "Age",
+      "Grade/Class",
+      "Curriculum",
       "Subject",
-      "Phone/WhatsApp",
+      "WhatsApp",
       "Preferred Time",
       "Source Page",
       "Status",
@@ -204,7 +215,10 @@ export function AdminDashboardClient({
     const rows = enquiries.map((e) =>
       [
         e.studentName,
+        e.parentName || "",
+        e.studentAge || "",
         e.gradeSyllabus,
+        e.curriculum || "",
         e.subject,
         e.phone,
         e.preferredTime,
@@ -237,12 +251,15 @@ export function AdminDashboardClient({
   });
 
   const tabs: Array<{ key: TabKey; label: string; icon: string }> = [
+    { key: "analytics", label: "Traffic & Analytics", icon: "analytics" },
     { key: "enquiries", label: `Enquiries (${enquiries.length})`, icon: "inbox" },
+    { key: "tutors", label: `Tutors (${tutors.length})`, icon: "school" },
     { key: "site", label: "Site & Contact", icon: "settings" },
     { key: "home", label: "Home Page", icon: "home" },
     { key: "about", label: "About Us", icon: "info" },
     { key: "courses", label: "Courses & Levels", icon: "menu_book" },
     { key: "why", label: "Why Choose Us", icon: "verified" },
+    { key: "teachPage", label: "Teach With Us", icon: "co_present" },
     { key: "contact", label: "Contact Page", icon: "mail" },
     { key: "testimonials", label: "Testimonials", icon: "format_quote" },
   ];
@@ -347,6 +364,11 @@ export function AdminDashboardClient({
 
       {/* Main Content Area */}
       <main className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1">
+        {/* TAB 0: MARKETING & TRAFFIC ANALYTICS */}
+        {tab === "analytics" && (
+          <AnalyticsTab totalLeadsCount={enquiries.length + tutors.length} />
+        )}
+
         {/* TAB 1: ENQUIRIES */}
         {tab === "enquiries" && (
           <section className="flex flex-col gap-6">
@@ -428,7 +450,15 @@ export function AdminDashboardClient({
                     {filteredEnquiries.map((enq) => (
                       <tr key={enq.id}>
                         <td className="p-4">
-                          <p className="font-title text-title-md text-primary">{enq.studentName}</p>
+                          <p className="font-title text-title-md text-primary">
+                            {enq.studentName}
+                            {enq.studentAge ? ` (${enq.studentAge} yrs)` : ""}
+                          </p>
+                          {enq.parentName && (
+                            <p className="font-body text-body-sm text-on-surface-variant">
+                              Parent: {enq.parentName}
+                            </p>
+                          )}
                           <p
                             suppressHydrationWarning
                             className="font-mono text-body-sm text-on-surface-variant"
@@ -441,7 +471,10 @@ export function AdminDashboardClient({
                           </p>
                         </td>
                         <td className="p-4">
-                          <p className="font-body text-body-md text-on-surface">{enq.gradeSyllabus}</p>
+                          <p className="font-body text-body-md text-on-surface">
+                            {enq.gradeSyllabus}
+                            {enq.curriculum ? ` · ${enq.curriculum}` : ""}
+                          </p>
                           <p className="font-body text-body-sm text-secondary">{enq.subject}</p>
                         </td>
                         <td className="p-4 font-mono text-mono-md text-primary">
@@ -474,6 +507,187 @@ export function AdminDashboardClient({
                           <button
                             type="button"
                             onClick={() => handleDeleteEnquiry(enq.id)}
+                            className="text-error hover:underline font-label text-label-sm cursor-pointer"
+                          >
+                            Delete
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* TAB 2: TUTOR APPLICATIONS */}
+        {tab === "tutors" && (
+          <section className="flex flex-col gap-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 className="font-headline text-headline-md text-primary">
+                  Tutor Applications Inbox
+                </h2>
+                <p className="font-body text-body-md text-on-surface-variant">
+                  Review applicants, download CVs/Resumes, and track interview status.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const headers = [
+                    "Full Name",
+                    "WhatsApp",
+                    "Email",
+                    "Location",
+                    "Qualification",
+                    "Subjects",
+                    "Grades",
+                    "Experience",
+                    "Online Exp",
+                    "Availability",
+                    "Expected Fee",
+                    "Status",
+                  ];
+                  const rows = tutors.map((t) =>
+                    [
+                      t.fullName,
+                      t.whatsappNumber,
+                      t.email,
+                      t.currentLocation,
+                      t.qualification,
+                      [...t.subjects, t.otherSubject].filter(Boolean).join("; "),
+                      t.gradeLevels.join("; "),
+                      t.yearsExperience,
+                      t.onlineExperience,
+                      t.availability,
+                      t.expectedHourlyFee,
+                      t.status,
+                    ]
+                      .map((v) => `"${String(v || "").replace(/"/g, '""')}"`)
+                      .join(",")
+                  );
+                  const csv = [headers.join(","), ...rows].join("\n");
+                  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement("a");
+                  a.href = url;
+                  a.download = `v3-tutor-applications-${new Date().toISOString().slice(0, 10)}.csv`;
+                  a.click();
+                  URL.revokeObjectURL(url);
+                }}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-md hover:bg-secondary cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                  download
+                </span>
+                <span>Export Tutors CSV</span>
+              </button>
+            </div>
+
+            {tutors.length === 0 ? (
+              <div className="bg-surface rounded-xl border border-outline-variant p-10 text-center">
+                <p className="font-body text-body-lg text-on-surface-variant">
+                  No tutor applications yet. Share /teach-with-us with prospective tutors!
+                </p>
+              </div>
+            ) : (
+              <div className="bg-surface rounded-xl border border-outline-variant overflow-x-auto shadow-sm">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-surface-container-low border-b border-outline-variant">
+                      <th className="p-4 font-label text-label-md text-primary">Candidate</th>
+                      <th className="p-4 font-label text-label-md text-primary">Subjects &amp; Grades</th>
+                      <th className="p-4 font-label text-label-md text-primary">Experience &amp; Fee</th>
+                      <th className="p-4 font-label text-label-md text-primary">CV / Resume</th>
+                      <th className="p-4 font-label text-label-md text-primary">Status</th>
+                      <th className="p-4 font-label text-label-md text-primary">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-outline-variant">
+                    {tutors.map((t) => (
+                      <tr key={t.id}>
+                        <td className="p-4">
+                          <p className="font-title text-title-md text-primary">{t.fullName}</p>
+                          <p className="font-body text-body-sm text-on-surface-variant">
+                            {t.qualification} · {t.currentLocation}
+                          </p>
+                          <p className="font-mono text-body-sm text-secondary mt-0.5">
+                            {t.whatsappNumber} · {t.email}
+                          </p>
+                        </td>
+                        <td className="p-4">
+                          <p className="font-body text-body-sm text-on-surface">
+                            {[...t.subjects, t.otherSubject].filter(Boolean).join(", ")}
+                          </p>
+                          <p className="font-label text-label-sm text-tertiary mt-1">
+                            {t.gradeLevels.join(", ")}
+                          </p>
+                        </td>
+                        <td className="p-4">
+                          <p className="font-body text-body-sm text-on-surface">
+                            {t.yearsExperience} (Online: {t.onlineExperience})
+                          </p>
+                          <p className="font-body text-body-sm text-on-surface-variant">
+                            {t.availability} · {t.expectedHourlyFee}
+                          </p>
+                        </td>
+                        <td className="p-4">
+                          <a
+                            href={t.resumeUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            download={t.resumeName || "resume"}
+                            className="inline-flex items-center gap-1 text-primary hover:underline font-label text-label-sm"
+                          >
+                            <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                              description
+                            </span>
+                            <span>{t.resumeName || "View CV"}</span>
+                          </a>
+                        </td>
+                        <td className="p-4">
+                          <select
+                            value={t.status}
+                            onChange={async (e) => {
+                              const nextStatus = e.target.value as TutorApplication["status"];
+                              const res = await fetch(`/api/tutor-applications/${t.id}`, {
+                                method: "PATCH",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ status: nextStatus }),
+                              });
+                              if (res.ok) {
+                                setTutors((prev) =>
+                                  prev.map((item) =>
+                                    item.id === t.id ? { ...item, status: nextStatus } : item
+                                  )
+                                );
+                                showToast("ok", "Tutor status updated.");
+                              }
+                            }}
+                            className="rounded border border-outline-variant bg-surface-container-low px-2.5 py-1.5 font-label text-label-sm text-primary"
+                          >
+                            <option value="new">New</option>
+                            <option value="shortlisted">Shortlisted</option>
+                            <option value="demo_scheduled">Demo Scheduled</option>
+                            <option value="hired">Hired</option>
+                            <option value="rejected">Rejected</option>
+                          </select>
+                        </td>
+                        <td className="p-4">
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              if (!window.confirm("Delete this tutor application?")) return;
+                              const res = await fetch(`/api/tutor-applications/${t.id}`, {
+                                method: "DELETE",
+                              });
+                              if (res.ok) {
+                                setTutors((prev) => prev.filter((item) => item.id !== t.id));
+                                showToast("ok", "Application deleted.");
+                              }
+                            }}
                             className="text-error hover:underline font-label text-label-sm cursor-pointer"
                           >
                             Delete
@@ -543,6 +757,16 @@ export function AdminDashboardClient({
                     setCms({
                       ...cms,
                       siteSettings: { ...cms.siteSettings, utilityCtaText: v },
+                    })
+                  }
+                />
+                <TextField
+                  label="Header Button Text"
+                  value={cms.siteSettings.headerCtaText || "Book a Free Demo"}
+                  onChange={(v) =>
+                    setCms({
+                      ...cms,
+                      siteSettings: { ...cms.siteSettings, headerCtaText: v },
                     })
                   }
                 />
@@ -2050,6 +2274,176 @@ export function AdminDashboardClient({
           </section>
         )}
 
+        {/* TAB: TEACH WITH US PAGE */}
+        {tab === "teachPage" && (
+          <section className="bg-surface rounded-xl border border-outline-variant p-6 flex flex-col gap-5">
+            <h2 className="font-headline text-headline-md text-primary">
+              Teach With Us (Tutor Registration Page) Copy
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <TextField
+                label="Hero Eyebrow"
+                value={cms.tutorPage.eyebrow}
+                onChange={(v) =>
+                  setCms({
+                    ...cms,
+                    tutorPage: { ...cms.tutorPage, eyebrow: v },
+                  })
+                }
+              />
+              <TextField
+                label="Headline Prefix"
+                value={cms.tutorPage.headlinePrefix}
+                onChange={(v) =>
+                  setCms({
+                    ...cms,
+                    tutorPage: { ...cms.tutorPage, headlinePrefix: v },
+                  })
+                }
+              />
+              <TextField
+                label="Headline Highlight"
+                value={cms.tutorPage.headlineHighlight}
+                onChange={(v) =>
+                  setCms({
+                    ...cms,
+                    tutorPage: { ...cms.tutorPage, headlineHighlight: v },
+                  })
+                }
+              />
+            </div>
+            <TextAreaField
+              label="Hero Subtitle"
+              value={cms.tutorPage.subtitle}
+              onChange={(v) =>
+                setCms({
+                  ...cms,
+                  tutorPage: { ...cms.tutorPage, subtitle: v },
+                })
+              }
+            />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <TextField
+                label="Subjects List (comma-separated)"
+                value={(cms.tutorPage?.subjectsList || []).join(", ")}
+                onChange={(v) =>
+                  setCms({
+                    ...cms,
+                    tutorPage: {
+                      ...cms.tutorPage,
+                      subjectsList: v
+                        .split(",")
+                        .map((s) => s.trim())
+                        .filter(Boolean),
+                    },
+                  })
+                }
+              />
+              <TextField
+                label="Grade Levels List (comma-separated)"
+                value={(cms.tutorPage?.gradeLevelsList || []).join(", ")}
+                onChange={(v) =>
+                  setCms({
+                    ...cms,
+                    tutorPage: {
+                      ...cms.tutorPage,
+                      gradeLevelsList: v
+                        .split(",")
+                        .map((g) => g.trim())
+                        .filter(Boolean),
+                    },
+                  })
+                }
+              />
+              <TextField
+                label="Submit Button Text"
+                value={cms.tutorPage.formSubmitText}
+                onChange={(v) =>
+                  setCms({
+                    ...cms,
+                    tutorPage: { ...cms.tutorPage, formSubmitText: v },
+                  })
+                }
+              />
+              <TextField
+                label="Form Success Message"
+                value={cms.tutorPage.formSuccessText}
+                onChange={(v) =>
+                  setCms({
+                    ...cms,
+                    tutorPage: { ...cms.tutorPage, formSuccessText: v },
+                  })
+                }
+              />
+            </div>
+
+            <div className="pt-4 border-t border-outline-variant flex flex-col gap-4">
+              <h3 className="font-title text-title-md text-primary">
+                Workshops &amp; V3 Tutor Connect Section
+              </h3>
+              <ImageField
+                label="Workshops & Teacher Training Image"
+                value={cms.tutorPage.workshopsImageUrl}
+                onChange={(url) =>
+                  setCms({
+                    ...cms,
+                    tutorPage: { ...cms.tutorPage, workshopsImageUrl: url },
+                  })
+                }
+                altValue={cms.tutorPage.workshopsImageAlt}
+                onAltChange={(alt) =>
+                  setCms({
+                    ...cms,
+                    tutorPage: { ...cms.tutorPage, workshopsImageAlt: alt },
+                  })
+                }
+              />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <TextField
+                  label="Workshops Title"
+                  value={cms.tutorPage.workshopsTitle}
+                  onChange={(v) =>
+                    setCms({
+                      ...cms,
+                      tutorPage: { ...cms.tutorPage, workshopsTitle: v },
+                    })
+                  }
+                />
+                <TextField
+                  label="Community Banner Title"
+                  value={cms.tutorPage.communityTitle}
+                  onChange={(v) =>
+                    setCms({
+                      ...cms,
+                      tutorPage: { ...cms.tutorPage, communityTitle: v },
+                    })
+                  }
+                />
+              </div>
+              <TextAreaField
+                label="Workshops Subtitle"
+                value={cms.tutorPage.workshopsSubtitle}
+                onChange={(v) =>
+                  setCms({
+                    ...cms,
+                    tutorPage: { ...cms.tutorPage, workshopsSubtitle: v },
+                  })
+                }
+              />
+              <TextAreaField
+                label="Community Banner Description"
+                value={cms.tutorPage.communityBody}
+                onChange={(v) =>
+                  setCms({
+                    ...cms,
+                    tutorPage: { ...cms.tutorPage, communityBody: v },
+                  })
+                }
+              />
+            </div>
+          </section>
+        )}
+
         {/* TAB 7: CONTACT PAGE */}
         {tab === "contact" && (
           <section className="bg-surface rounded-xl border border-outline-variant p-6 flex flex-col gap-5">
@@ -2106,6 +2500,67 @@ export function AdminDashboardClient({
                   setCms({
                     ...cms,
                     contactPage: { ...cms.contactPage, formSuccessText: v },
+                  })
+                }
+              />
+              <TextField
+                label="Note Below Submit Button"
+                value={cms.contactPage.formNoteText}
+                onChange={(v) =>
+                  setCms({
+                    ...cms,
+                    contactPage: { ...cms.contactPage, formNoteText: v },
+                  })
+                }
+              />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-outline-variant">
+              <TextAreaField
+                label="Grade / Class Options (comma-separated)"
+                value={(cms.contactPage?.gradeOptions || []).join(", ")}
+                onChange={(v) =>
+                  setCms({
+                    ...cms,
+                    contactPage: {
+                      ...cms.contactPage,
+                      gradeOptions: v
+                        .split(",")
+                        .map((x) => x.trim())
+                        .filter(Boolean),
+                    },
+                  })
+                }
+              />
+              <TextAreaField
+                label="Curriculum Options (comma-separated)"
+                value={(cms.contactPage?.curriculumOptions || []).join(", ")}
+                onChange={(v) =>
+                  setCms({
+                    ...cms,
+                    contactPage: {
+                      ...cms.contactPage,
+                      curriculumOptions: v
+                        .split(",")
+                        .map((x) => x.trim())
+                        .filter(Boolean),
+                    },
+                  })
+                }
+              />
+              <TextAreaField
+                label="Subject Options (comma-separated)"
+                value={(cms.contactPage?.subjectOptions || []).join(", ")}
+                onChange={(v) =>
+                  setCms({
+                    ...cms,
+                    contactPage: {
+                      ...cms.contactPage,
+                      subjectOptions: v
+                        .split(",")
+                        .map((x) => x.trim())
+                        .filter(Boolean),
+                    },
                   })
                 }
               />

@@ -18,7 +18,10 @@ export async function POST(req: NextRequest) {
   try {
     const body = (await req.json()) as {
       studentName?: string;
+      parentName?: string;
+      studentAge?: string;
       gradeSyllabus?: string;
+      curriculum?: string;
       subject?: string;
       phone?: string;
       preferredTime?: string;
@@ -26,7 +29,10 @@ export async function POST(req: NextRequest) {
     };
 
     const studentName = (body.studentName || "").trim();
+    const parentName = (body.parentName || "").trim();
+    const studentAge = (body.studentAge || "").trim();
     const gradeSyllabus = (body.gradeSyllabus || "").trim();
+    const curriculum = (body.curriculum || "").trim();
     const subject = (body.subject || "").trim();
     const phone = (body.phone || "").trim();
     const preferredTime = (body.preferredTime || "").trim();
@@ -41,7 +47,10 @@ export async function POST(req: NextRequest) {
 
     const created = await addEnquiry({
       studentName,
+      parentName,
+      studentAge,
       gradeSyllabus,
+      curriculum,
       subject,
       phone,
       preferredTime,

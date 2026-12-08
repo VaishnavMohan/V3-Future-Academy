@@ -1,16 +1,16 @@
 import nodemailer from "nodemailer";
-import { DemoEnquiry, SiteSettings } from "./cms-types";
-import { buildEnquiryEmailHtml } from "./email-template";
+import { DemoEnquiry, SiteSettings, TutorApplication } from "./cms-types";
+import {
+  buildEnquiryEmailHtml,
+  buildTutorApplicationEmailHtml,
+} from "./email-template";
 
-export async function sendEnquiryNotification(
-  enquiry: DemoEnquiry,
-  settings: SiteSettings
+async function sendHtmlEmail(
+  recipient: string,
+  subject: string,
+  html: string,
+  senderName: string
 ): Promise<{ sent: boolean; provider: string; error?: string }> {
-  const recipient = settings.email || "v3futureacademy@gmail.com";
-  const subject = `New Free Demo Request: ${enquiry.studentName} (${enquiry.gradeSyllabus})`;
-  const html = buildEnquiryEmailHtml(enquiry, settings);
-
-  // Option 1: Resend API if RESEND_API_KEY is configured
   const resendKey = process.env.RESEND_API_KEY;
   if (resendKey) {
     try {
@@ -42,7 +42,6 @@ export async function sendEnquiryNotification(
     }
   }
 
-  // Option 2: Gmail / SMTP via nodemailer (SMTP_USER & SMTP_PASS)
   const smtpUser = process.env.SMTP_USER;
   const smtpPass = process.env.SMTP_PASS;
   if (smtpUser && smtpPass) {
@@ -58,7 +57,7 @@ export async function sendEnquiryNotification(
       });
 
       await transporter.sendMail({
-        from: `"${settings.brandName} Admissions" <${smtpUser}>`,
+        from: `"${senderName}" <${smtpUser}>`,
         to: recipient,
         subject,
         html,
@@ -79,4 +78,34 @@ export async function sendEnquiryNotification(
     provider: "none",
     error: "No SMTP_USER/SMTP_PASS or RESEND_API_KEY configured",
   };
+}
+
+export async function sendEnquiryNotification(
+  enquiry: DemoEnquiry,
+  settings: SiteSettings
+): Promise<{ sent: boolean; provider: string; error?: string }> {
+  const recipient = settings.email || "v3futureacademy@gmail.com";
+  const subject = `New Free Demo Request: ${enquiry.studentName} (${enquiry.gradeSyllabus})`;
+  const html = buildEnquiryEmailHtml(enquiry, settings);
+  return sendHtmlEmail(
+    recipient,
+    subject,
+    html,
+    `${settings.brandName} Admissions`
+  );
+}
+
+export async function sendTutorApplicationNotification(
+  application: TutorApplication,
+  settings: SiteSettings
+): Promise<{ sent: boolean; provider: string; error?: string }> {
+  const recipient = settings.email || "v3futureacademy@gmail.com";
+  const subject = `New Tutor Application: ${application.fullName} (${application.subjects.join(", ")})`;
+  const html = buildTutorApplicationEmailHtml(application, settings);
+  return sendHtmlEmail(
+    recipient,
+    subject,
+    html,
+    `${settings.brandName} Recruitment`
+  );
 }
