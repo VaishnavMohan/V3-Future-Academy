@@ -23,9 +23,37 @@ const splineSansMono = Spline_Sans_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.v3futureacademy.com"),
   title: "V3 Future Academy — 1-to-1 Online Tutoring | Vision · Values · Victory",
   description:
-    "Personalised 1-to-1 live online mentoring for Grades 1–12 across CBSE, ICSE, IGCSE & State Boards. Book a complimentary 30-minute diagnostic demo.",
+    "Personalised 1-to-1 live online mentoring for Grades 1–12 across CBSE, ICSE, IGCSE & State Boards, V3 Bloom Online KG School, and V3 Noor Quran Classes. Book a complimentary 30-minute demo.",
+  icons: {
+    icon: "/icon.png",
+    apple: "/apple-icon.png",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://www.v3futureacademy.com/",
+    siteName: "V3 Future Academy",
+    title: "V3 Future Academy — Personalized 1-to-1 Online Learning (KG–12th)",
+    description:
+      "1-to-1 live tuition (KG–12th), V3 Bloom Online KG School, and V3 Noor Quran Classes. Book a free 30-minute diagnostic demo today!",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "V3 Future Academy — Vision · Values · Victory",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "V3 Future Academy — Personalized 1-to-1 Online Learning",
+    description:
+      "1-to-1 live tuition (KG–12th), V3 Bloom Online KG School, and V3 Noor Quran Classes.",
+    images: ["/opengraph-image"],
+  },
 };
 
 export default function RootLayout({

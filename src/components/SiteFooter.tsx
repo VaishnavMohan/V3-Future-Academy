@@ -71,7 +71,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
                 Privacy Policy
               </Link>
               <Link
-                href="/terms"
+                href="/terms-and-conditions"
                 className="font-body text-body-sm text-primary-container hover:text-on-primary"
               >
                 Terms &amp; Conditions
