@@ -8,6 +8,7 @@ export interface SiteSettings {
   phone: string;
   secondaryPhone?: string;
   whatsappNumber: string;
+  whatsappGreetingText?: string;
   email: string;
   operatingHours: string;
   copyrightText: string;

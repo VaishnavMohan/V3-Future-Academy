@@ -7,6 +7,10 @@ interface SiteFooterProps {
 
 export function SiteFooter({ settings }: SiteFooterProps) {
   const cleanWa = settings.whatsappNumber.replace(/[^0-9]/g, "");
+  const waMessage =
+    settings.whatsappGreetingText ||
+    "Hello V3 Future Academy! I would like to enquire about your online classes.";
+  const waHref = `https://wa.me/${cleanWa}?text=${encodeURIComponent(waMessage)}`;
 
   return (
     <>
@@ -111,7 +115,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
       {/* Floating WhatsApp Widget */}
       <div className="fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-40">
         <a
-          href={`https://wa.me/${cleanWa}`}
+          href={waHref}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"

@@ -12,6 +12,8 @@ export const DEFAULT_CMS_DATA: CMSData = {
     phone: "+965 6591 0346",
     secondaryPhone: "+91 95446 62254",
     whatsappNumber: "96565910346",
+    whatsappGreetingText:
+      "Hello V3 Future Academy! I would like to enquire about 1-to-1 Online Tuition / V3 Bloom KG / V3 Noor Quran Classes.",
     email: "v3futureacademy@gmail.com",
     operatingHours: "Sunday – Thursday: 9:00 AM – 9:00 PM",
     copyrightText: "© 2026 V3 Future Academy. All rights reserved.",

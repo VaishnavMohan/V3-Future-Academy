@@ -38,6 +38,10 @@ export function SiteHeader({
   }, [mobileOpen]);
 
   const cleanWa = settings.whatsappNumber.replace(/[^0-9]/g, "");
+  const waMessage =
+    settings.whatsappGreetingText ||
+    "Hello V3 Future Academy! I would like to enquire about your online classes.";
+  const waHref = `https://wa.me/${cleanWa}?text=${encodeURIComponent(waMessage)}`;
 
   return (
     <>
@@ -241,7 +245,7 @@ export function SiteHeader({
 
               <div className="grid grid-cols-2 gap-2 pt-1">
                 <a
-                  href={`https://wa.me/${cleanWa}`}
+                  href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 py-2 rounded-lg bg-surface border border-outline-variant font-label text-label-sm text-primary"

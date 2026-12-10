@@ -868,12 +868,25 @@ export function AdminDashboardClient({
                   }
                 />
                 <TextField
-                  label="WhatsApp Number (digits with country code, e.g. 919845032100)"
+                  label="WhatsApp Number (digits with country code, e.g. 96565910346)"
                   value={cms.siteSettings.whatsappNumber}
                   onChange={(v) =>
                     setCms({
                       ...cms,
                       siteSettings: { ...cms.siteSettings, whatsappNumber: v },
+                    })
+                  }
+                />
+                <TextField
+                  label="WhatsApp Pre-Filled Message Template"
+                  value={cms.siteSettings.whatsappGreetingText || ""}
+                  onChange={(v) =>
+                    setCms({
+                      ...cms,
+                      siteSettings: {
+                        ...cms.siteSettings,
+                        whatsappGreetingText: v,
+                      },
                     })
                   }
                 />

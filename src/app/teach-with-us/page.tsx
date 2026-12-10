@@ -88,7 +88,9 @@ export default async function TeachWithUsPage() {
                 </p>
               </div>
               <a
-                href={`https://wa.me/${siteSettings.whatsappNumber.replace(/[^0-9]/g, "")}`}
+                href={`https://wa.me/${siteSettings.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
+                  "Hello V3 Future Academy! I would like to join V3 Tutor Connect for online tutor workshops and teaching updates."
+                )}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-classic-gold text-charcoal-ink font-label text-label-md hover:bg-tertiary-container transition-colors shrink-0"
