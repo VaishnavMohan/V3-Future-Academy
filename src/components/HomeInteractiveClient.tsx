@@ -5,6 +5,7 @@ import { CMSData } from "@/lib/cms-types";
 import { DemoBookingForm } from "./DemoBookingForm";
 import { ProgramCarousel } from "./ProgramCarousel";
 import { SpecializedWingsSection } from "./SpecializedWingsSection";
+import { TestimonialCarousel } from "./TestimonialCarousel";
 
 interface HomeInteractiveClientProps {
   cms: CMSData;
@@ -27,10 +28,6 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
 
   // Vertical Syllabus Explorer Tabs
   const [activeLevelIdx, setActiveLevelIdx] = useState(0);
-
-  // Interactive Parent & Student Stories
-  const [storyIdx, setStoryIdx] = useState(0);
-  const currentStory = testimonials[storyIdx] || testimonials[0];
 
   function handleQuickMatch(e: React.FormEvent) {
     e.preventDefault();
@@ -784,81 +781,12 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
         </div>
       </section>
 
-      {/* 5. Magazine-Style Interactive Parent & Student Stories (White & Soft Ice) */}
-      <section id="stories" className="bg-surface text-on-surface py-16 lg:py-24 border-b border-outline-variant">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-5">
-              <div className="rounded-xl overflow-hidden border border-outline-variant shadow-md">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={homePage.storiesSection.imageUrl}
-                  alt={homePage.storiesSection.imageAlt}
-                  className="w-full aspect-[4/3] object-cover"
-                />
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 flex flex-col gap-6">
-              <div
-                className="flex items-center gap-1 text-classic-gold"
-                aria-label="5 out of 5 stars"
-              >
-                {[0, 1, 2, 3, 4].map((star) => (
-                  <span
-                    key={star}
-                    className="material-symbols-outlined text-title-lg"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                    aria-hidden="true"
-                  >
-                    star
-                  </span>
-                ))}
-              </div>
-
-              {currentStory && (
-                <>
-                  <blockquote className="font-headline text-headline-md text-deep-academy-navy text-pretty leading-relaxed">
-                    {currentStory.quote}
-                  </blockquote>
-                  <div>
-                    <p className="font-title text-title-md text-primary">
-                      {currentStory.author}
-                    </p>
-                    <p className="font-body text-body-sm text-on-surface-variant">
-                      {currentStory.role}
-                    </p>
-                  </div>
-                </>
-              )}
-
-              <div
-                className="flex flex-wrap gap-2 pt-4 border-t border-outline-variant"
-                role="group"
-                aria-label="Switch parent and student stories"
-              >
-                {testimonials.map((t, idx) => {
-                  const active = idx === storyIdx;
-                  return (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => setStoryIdx(idx)}
-                      className={
-                        active
-                          ? "px-4 py-2 rounded-full bg-deep-academy-navy text-on-primary font-label text-label-md transition-colors cursor-pointer"
-                          : "px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md hover:border-primary transition-colors cursor-pointer"
-                      }
-                    >
-                      {t.pillLabel}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 5. Auto-Advancing Parent & Student Stories Carousel */}
+      <TestimonialCarousel
+        testimonials={testimonials}
+        imageUrl={homePage.storiesSection.imageUrl}
+        imageAlt={homePage.storiesSection.imageAlt}
+      />
 
       {/* 6. Split Concierge Demo Booking Section */}
       <section

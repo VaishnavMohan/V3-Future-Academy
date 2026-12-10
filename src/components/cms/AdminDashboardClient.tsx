@@ -99,10 +99,44 @@ export function AdminDashboardClient({
   const [enquiries, setEnquiries] = useState<DemoEnquiry[]>(initialEnquiries);
   const [tutors, setTutors] = useState<TutorApplication[]>(initialTutors);
   const [saving, setSaving] = useState(false);
+  const [savedSnapshot, setSavedSnapshot] = useState(() =>
+    JSON.stringify(initialCms)
+  );
+  const hasUnsavedChanges = JSON.stringify(cms) !== savedSnapshot;
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [confirmReset, setConfirmReset] = useState(false);
   const [newlyAddedId, setNewlyAddedId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ type: "ok" | "err"; msg: string } | null>(
     null
   );
+
+  async function persistCms(nextCms: CMSData, successMsg: string) {
+    setCms(nextCms);
+    setSaving(true);
+    try {
+      const res = await fetch("/api/cms", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(nextCms),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        storage?: string;
+        error?: string;
+      };
+      if (!res.ok) {
+        showToast("err", data.error || "Failed to save changes.");
+      } else {
+        setSavedSnapshot(JSON.stringify(nextCms));
+        showToast("ok", `${successMsg} (${data.storage || "saved"})`);
+        router.refresh();
+      }
+    } catch {
+      showToast("err", "Network error while saving.");
+    } finally {
+      setSaving(false);
+    }
+  }
 
   function focusNewItem(domId: string, toastMsg: string) {
     setNewlyAddedId(domId);
@@ -130,42 +164,12 @@ export function AdminDashboardClient({
   }
 
   async function handleSaveAll() {
-    setSaving(true);
-    try {
-      const res = await fetch("/api/cms", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(cms),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        storage?: string;
-        error?: string;
-      };
-      if (!res.ok) {
-        showToast("err", data.error || "Failed to save changes.");
-      } else {
-        showToast(
-          "ok",
-          `All website changes saved (${data.storage || "saved"}).`
-        );
-        router.refresh();
-      }
-    } catch {
-      showToast("err", "Network error while saving.");
-    } finally {
-      setSaving(false);
-    }
+    await persistCms(cms, "All website changes saved");
   }
 
   async function handleResetDefaults() {
-    if (
-      !window.confirm(
-        "Reset all website text and images back to the original defaults?"
-      )
-    )
-      return;
     setSaving(true);
+    setConfirmReset(false);
     try {
       const res = await fetch("/api/cms", {
         method: "POST",
@@ -175,6 +179,7 @@ export function AdminDashboardClient({
       const data = (await res.json()) as { ok?: boolean; data?: CMSData };
       if (res.ok && data.data) {
         setCms(data.data);
+        setSavedSnapshot(JSON.stringify(data.data));
         showToast("ok", "Restored default content.");
         router.refresh();
       }
@@ -207,10 +212,10 @@ export function AdminDashboardClient({
   }
 
   async function handleDeleteEnquiry(id: string) {
-    if (!window.confirm("Delete this enquiry permanently?")) return;
     const res = await fetch(`/api/enquiries/${id}`, { method: "DELETE" });
     if (res.ok) {
       setEnquiries((prev) => prev.filter((e) => e.id !== id));
+      setConfirmDeleteId(null);
       showToast("ok", "Enquiry deleted.");
     }
   }
@@ -319,12 +324,18 @@ export function AdminDashboardClient({
               type="button"
               onClick={handleSaveAll}
               disabled={saving}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded bg-classic-gold text-charcoal-ink font-label text-label-md hover:bg-tertiary-container transition-colors disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded bg-classic-gold text-charcoal-ink font-label text-label-md hover:bg-tertiary-container transition-colors disabled:opacity-60 cursor-pointer relative"
             >
               <span className="material-symbols-outlined text-body-md" aria-hidden="true">
                 save
               </span>
-              <span>{saving ? "Saving..." : "Save All Changes"}</span>
+              <span>
+                {saving
+                  ? "Saving..."
+                  : hasUnsavedChanges
+                    ? "Save Changes *"
+                    : "Save All Changes"}
+              </span>
             </button>
 
             <button
@@ -524,13 +535,32 @@ export function AdminDashboardClient({
                           </select>
                         </td>
                         <td className="p-4">
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteEnquiry(enq.id)}
-                            className="text-error hover:underline font-label text-label-sm cursor-pointer"
-                          >
-                            Delete
-                          </button>
+                          {confirmDeleteId === enq.id ? (
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteEnquiry(enq.id)}
+                                className="px-2.5 py-1 rounded bg-error text-on-error font-label text-label-sm cursor-pointer"
+                              >
+                                Confirm
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteId(null)}
+                                className="text-on-surface-variant font-label text-label-sm hover:underline cursor-pointer"
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteId(enq.id)}
+                              className="text-error hover:underline font-label text-label-sm cursor-pointer"
+                            >
+                              Delete
+                            </button>
+                          )}
                         </td>
                       </tr>
                     ))}
@@ -696,22 +726,41 @@ export function AdminDashboardClient({
                           </select>
                         </td>
                         <td className="p-4">
-                          <button
-                            type="button"
-                            onClick={async () => {
-                              if (!window.confirm("Delete this tutor application?")) return;
-                              const res = await fetch(`/api/tutor-applications/${t.id}`, {
-                                method: "DELETE",
-                              });
-                              if (res.ok) {
-                                setTutors((prev) => prev.filter((item) => item.id !== t.id));
-                                showToast("ok", "Application deleted.");
-                              }
-                            }}
-                            className="text-error hover:underline font-label text-label-sm cursor-pointer"
-                          >
-                            Delete
-                          </button>
+                          {confirmDeleteId === t.id ? (
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  const res = await fetch(`/api/tutor-applications/${t.id}`, {
+                                    method: "DELETE",
+                                  });
+                                  if (res.ok) {
+                                    setTutors((prev) => prev.filter((item) => item.id !== t.id));
+                                    setConfirmDeleteId(null);
+                                    showToast("ok", "Application deleted.");
+                                  }
+                                }}
+                                className="px-2.5 py-1 rounded bg-error text-on-error font-label text-label-sm cursor-pointer"
+                              >
+                                Confirm
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteId(null)}
+                                className="text-on-surface-variant font-label text-label-sm hover:underline cursor-pointer"
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteId(t.id)}
+                              className="text-error hover:underline font-label text-label-sm cursor-pointer"
+                            >
+                              Delete
+                            </button>
+                          )}
                         </td>
                       </tr>
                     ))}
@@ -909,14 +958,33 @@ export function AdminDashboardClient({
               </div>
             </div>
 
-            <div className="flex justify-end">
-              <button
-                type="button"
-                onClick={handleResetDefaults}
-                className="px-4 py-2 rounded border border-error text-error font-label text-label-md hover:bg-error/10 cursor-pointer"
-              >
-                Reset All Content to Factory Defaults
-              </button>
+            <div className="flex justify-end gap-2">
+              {confirmReset ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleResetDefaults}
+                    className="px-4 py-2 rounded bg-error text-on-error font-label text-label-md cursor-pointer"
+                  >
+                    Confirm Reset All Content
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmReset(false)}
+                    className="px-4 py-2 rounded border border-outline-variant text-on-surface font-label text-label-md cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setConfirmReset(true)}
+                  className="px-4 py-2 rounded border border-error text-error font-label text-label-md hover:bg-error/10 cursor-pointer"
+                >
+                  Reset All Content to Factory Defaults
+                </button>
+              )}
             </div>
           </section>
         )}
@@ -1286,7 +1354,7 @@ export function AdminDashboardClient({
                 </h2>
                 <button
                   type="button"
-                  onClick={() => {
+                  onClick={async () => {
                     const newSlide: CarouselSlide = {
                       id: `slide-${Date.now()}`,
                       badge: "NEW PROGRAM",
@@ -1300,7 +1368,7 @@ export function AdminDashboardClient({
                       prefillProgram: "High School (Grades 6-10)",
                       prefillSubject: "Mathematics",
                     };
-                    setCms({
+                    const nextCms: CMSData = {
                       ...cms,
                       homePage: {
                         ...cms.homePage,
@@ -1312,10 +1380,11 @@ export function AdminDashboardClient({
                           ],
                         },
                       },
-                    });
+                    };
+                    await persistCms(nextCms, "Carousel slide added & saved");
                     focusNewItem(
                       `cms-slide-${newSlide.id}`,
-                      "New carousel slide added below."
+                      "Carousel slide added & saved."
                     );
                   }}
                   className="px-4 py-2 rounded bg-classic-gold text-charcoal-ink font-label text-label-md hover:bg-tertiary-container cursor-pointer"
@@ -1393,22 +1462,25 @@ export function AdminDashboardClient({
                       {sIdx > 0 && (
                         <button
                           type="button"
-                          onClick={() => {
+                          onClick={async () => {
                             const next = [...cms.homePage.carouselSection.slides];
                             [next[sIdx - 1], next[sIdx]] = [
                               next[sIdx],
                               next[sIdx - 1],
                             ];
-                            setCms({
-                              ...cms,
-                              homePage: {
-                                ...cms.homePage,
-                                carouselSection: {
-                                  ...cms.homePage.carouselSection,
-                                  slides: next,
+                            await persistCms(
+                              {
+                                ...cms,
+                                homePage: {
+                                  ...cms.homePage,
+                                  carouselSection: {
+                                    ...cms.homePage.carouselSection,
+                                    slides: next,
+                                  },
                                 },
                               },
-                            });
+                              "Carousel order saved"
+                            );
                           }}
                           className="text-primary font-label text-label-sm hover:underline cursor-pointer"
                         >
@@ -1417,8 +1489,8 @@ export function AdminDashboardClient({
                       )}
                       <button
                         type="button"
-                        onClick={() =>
-                          setCms({
+                        onClick={async () => {
+                          const nextCms: CMSData = {
                             ...cms,
                             homePage: {
                               ...cms.homePage,
@@ -1429,8 +1501,9 @@ export function AdminDashboardClient({
                                 ),
                               },
                             },
-                          })
-                        }
+                          };
+                          await persistCms(nextCms, "Carousel slide removed");
+                        }}
                         className="text-error font-label text-label-sm hover:underline cursor-pointer"
                       >
                         Remove Slide
@@ -2029,7 +2102,7 @@ export function AdminDashboardClient({
                 </h2>
                 <button
                   type="button"
-                  onClick={() => {
+                  onClick={async () => {
                     const newLevel: CourseLevel = {
                       id: `level-${Date.now()}`,
                       filterKey: "custom",
@@ -2043,16 +2116,17 @@ export function AdminDashboardClient({
                       ],
                       ctaText: "Book Demo",
                     };
-                    setCms({
+                    const nextCms: CMSData = {
                       ...cms,
                       coursesPage: {
                         ...cms.coursesPage,
                         levels: [...cms.coursesPage.levels, newLevel],
                       },
-                    });
+                    };
+                    await persistCms(nextCms, "Grade level added & saved");
                     focusNewItem(
                       `cms-level-${newLevel.id}`,
-                      "New grade level added below."
+                      "Grade level added & saved."
                     );
                   }}
                   className="px-4 py-2 rounded bg-classic-gold text-charcoal-ink font-label text-label-md hover:bg-tertiary-container cursor-pointer"
@@ -2088,14 +2162,17 @@ export function AdminDashboardClient({
                   </h3>
                   <button
                     type="button"
-                    onClick={() => {
+                    onClick={async () => {
                       const next = cms.coursesPage.levels.filter(
                         (_, i) => i !== lIdx
                       );
-                      setCms({
-                        ...cms,
-                        coursesPage: { ...cms.coursesPage, levels: next },
-                      });
+                      await persistCms(
+                        {
+                          ...cms,
+                          coursesPage: { ...cms.coursesPage, levels: next },
+                        },
+                        "Grade level removed"
+                      );
                     }}
                     className="text-error font-label text-label-sm hover:underline cursor-pointer"
                   >
@@ -2161,7 +2238,7 @@ export function AdminDashboardClient({
                     </span>
                     <button
                       type="button"
-                      onClick={() => {
+                      onClick={async () => {
                         const next = [...cms.coursesPage.levels];
                         const newSubIdx = next[lIdx].subjects.length;
                         next[lIdx] = {
@@ -2171,13 +2248,16 @@ export function AdminDashboardClient({
                             { title: "New Subject", detail: "Topics covered" },
                           ],
                         };
-                        setCms({
-                          ...cms,
-                          coursesPage: { ...cms.coursesPage, levels: next },
-                        });
+                        await persistCms(
+                          {
+                            ...cms,
+                            coursesPage: { ...cms.coursesPage, levels: next },
+                          },
+                          "Subject added & saved"
+                        );
                         focusNewItem(
                           `cms-subject-${lvl.id}-${newSubIdx}`,
-                          `New subject added to ${lvl.title}.`
+                          `Subject added to ${lvl.title}.`
                         );
                       }}
                       className="text-primary font-label text-label-sm hover:underline cursor-pointer"
@@ -2231,7 +2311,7 @@ export function AdminDashboardClient({
                       <div className="md:col-span-1">
                         <button
                           type="button"
-                          onClick={() => {
+                          onClick={async () => {
                             const next = [...cms.coursesPage.levels];
                             next[lIdx] = {
                               ...next[lIdx],
@@ -2239,10 +2319,13 @@ export function AdminDashboardClient({
                                 (_, i) => i !== sIdx
                               ),
                             };
-                            setCms({
-                              ...cms,
-                              coursesPage: { ...cms.coursesPage, levels: next },
-                            });
+                            await persistCms(
+                              {
+                                ...cms,
+                                coursesPage: { ...cms.coursesPage, levels: next },
+                              },
+                              "Subject removed"
+                            );
                           }}
                           className="text-error font-label text-label-sm py-2 cursor-pointer"
                         >
@@ -2630,21 +2713,22 @@ export function AdminDashboardClient({
               </div>
               <button
                 type="button"
-                onClick={() => {
+                onClick={async () => {
                   const item: TestimonialItem = {
-                    id: `story-${Date.now()}`,
+                    id: `story-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
                     quote: "“Share parent or student feedback here.”",
                     author: "Parent Name",
                     role: "Parent of Grade 9 Student · City",
                     pillLabel: "Parent · Grade 9",
                   };
-                  setCms({
+                  const nextCms: CMSData = {
                     ...cms,
                     testimonials: [...cms.testimonials, item],
-                  });
+                  };
+                  await persistCms(nextCms, "Testimonial added & saved");
                   focusNewItem(
                     `cms-story-${item.id}`,
-                    "New testimonial added below."
+                    "Testimonial added & saved."
                   );
                 }}
                 className="px-4 py-2 rounded bg-classic-gold text-charcoal-ink font-label text-label-md hover:bg-tertiary-container cursor-pointer"
@@ -2655,7 +2739,7 @@ export function AdminDashboardClient({
 
             {cms.testimonials.map((item, idx) => (
               <div
-                key={item.id}
+                key={item.id || idx}
                 id={`cms-story-${item.id}`}
                 className={`bg-surface rounded-xl border border-outline-variant p-6 flex flex-col gap-4 transition-all ${
                   newlyAddedId === `cms-story-${item.id}`
@@ -2671,10 +2755,13 @@ export function AdminDashboardClient({
                     {idx > 0 && (
                       <button
                         type="button"
-                        onClick={() => {
+                        onClick={async () => {
                           const next = [...cms.testimonials];
                           [next[idx - 1], next[idx]] = [next[idx], next[idx - 1]];
-                          setCms({ ...cms, testimonials: next });
+                          await persistCms(
+                            { ...cms, testimonials: next },
+                            "Testimonial order saved"
+                          );
                         }}
                         className="text-primary font-label text-label-sm hover:underline cursor-pointer"
                       >
@@ -2683,14 +2770,15 @@ export function AdminDashboardClient({
                     )}
                     <button
                       type="button"
-                      onClick={() =>
-                        setCms({
-                          ...cms,
-                          testimonials: cms.testimonials.filter(
-                            (_, i) => i !== idx
-                          ),
-                        })
-                      }
+                      onClick={async () => {
+                        const nextList = cms.testimonials.filter(
+                          (_, i) => i !== idx
+                        );
+                        await persistCms(
+                          { ...cms, testimonials: nextList },
+                          "Testimonial deleted"
+                        );
+                      }}
                       className="text-error font-label text-label-sm hover:underline cursor-pointer"
                     >
                       Delete
