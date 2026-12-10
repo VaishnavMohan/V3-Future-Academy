@@ -41,6 +41,17 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
   }
 
   function handleSelectProgram(program: string, subject: string) {
+    if (!program) {
+      const cleanWa = siteSettings.whatsappNumber.replace(/[^0-9]/g, "");
+      window.open(
+        `https://wa.me/${cleanWa}?text=${encodeURIComponent(
+          `Hello! I would like to enquire about ${subject}.`
+        )}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
+      return;
+    }
     setPrefillGrade(program);
     setPrefillSubject(subject);
     const el = document.getElementById("demo-enquiry");
@@ -53,34 +64,34 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
 
   return (
     <main id="top" className="flex-1 overflow-x-hidden">
-      {/* 1. Commanding Deep Navy Editorial Hero */}
-      <section className="bg-deep-academy-navy text-on-primary pt-6 pb-16 sm:pt-12 sm:pb-24 lg:pt-16 lg:pb-28 relative">
+      {/* 1. Luminous White & Soft Ice Editorial Hero */}
+      <section className="bg-gradient-to-b from-soft-ice-tint via-pure-white to-pure-white text-on-surface pt-7 pb-16 sm:pt-12 sm:pb-24 lg:pt-16 lg:pb-28 relative border-b border-outline-variant/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
             {/* Left Editorial Column */}
             <div className="lg:col-span-7 flex flex-col gap-4 sm:gap-6 min-w-0">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-charcoal-ink/50 border border-mist-blue/30 w-fit max-w-full">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tertiary-container border border-classic-gold/40 w-fit max-w-full">
                 <span
-                  className="material-symbols-outlined text-tertiary-container text-body-md sm:text-title-md shrink-0"
+                  className="material-symbols-outlined text-tertiary text-body-md sm:text-title-md shrink-0"
                   aria-hidden="true"
                 >
                   verified
                 </span>
-                <span className="font-label text-[11px] sm:text-label-md text-tertiary-container truncate">
+                <span className="font-label text-[11px] sm:text-label-md text-on-tertiary-container truncate">
                   {homePage.hero.badgeText}
                 </span>
               </div>
 
-              <h1 className="font-display text-[30px] leading-[36px] sm:text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
+              <h1 className="font-display text-[30px] leading-[38px] sm:text-display-lg-mobile lg:text-display-lg text-deep-academy-navy text-balance">
                 {homePage.hero.headlinePrefix}{" "}
-                <em className="italic text-tertiary-container font-normal">
+                <em className="italic text-tertiary font-normal">
                   {homePage.hero.headlineHighlight}
                 </em>{" "}
                 {homePage.hero.headlineSuffix}
               </h1>
 
-              {/* Mobile-First Visual Preview (shown right under headline on mobile for an editorial first screen) */}
-              <div className="lg:hidden rounded-xl overflow-hidden border border-mist-blue/30 shadow-lg bg-charcoal-ink">
+              {/* Mobile-First Visual Preview */}
+              <div className="lg:hidden rounded-xl overflow-hidden border border-outline-variant shadow-md bg-pure-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={homePage.hero.heroImageUrl}
@@ -89,14 +100,14 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
                 />
               </div>
 
-              <p className="font-body text-body-md sm:text-body-lg text-primary-container max-w-prose text-pretty">
+              <p className="font-body text-body-md sm:text-body-lg text-on-surface-variant max-w-prose text-pretty">
                 {homePage.hero.subheadline}
               </p>
 
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
                 <a
                   href="#demo-enquiry"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full sm:rounded bg-classic-gold text-charcoal-ink font-label text-label-md sm:text-label-lg transition-colors duration-150 hover:bg-tertiary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-classic-gold focus-visible:ring-offset-2 min-h-[44px]"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-deep-academy-navy text-on-primary font-label text-label-md sm:text-label-lg transition-colors duration-150 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 min-h-[46px] shadow-sm"
                 >
                   <span>{homePage.hero.primaryCtaText}</span>
                   <span
@@ -108,21 +119,21 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
                 </a>
 
                 <a
-                  href="#syllabus-explorer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full sm:rounded border border-mist-blue/50 text-on-primary bg-charcoal-ink/30 font-label text-label-md sm:text-label-lg transition-colors duration-150 hover:bg-charcoal-ink/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary min-h-[44px]"
+                  href="#featured-programs"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-outline-variant text-primary bg-surface font-label text-label-md sm:text-label-lg transition-colors duration-150 hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary min-h-[46px]"
                 >
                   <span>{homePage.hero.secondaryCtaText}</span>
                 </a>
               </div>
 
               {/* Editorial Proof Strip */}
-              <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-4 sm:pt-6 mt-1 border-t border-mist-blue/25">
+              <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-4 sm:pt-6 mt-1 border-t border-outline-variant">
                 {homePage.hero.stats.map((stat, idx) => (
                   <div key={idx} className="min-w-0">
-                    <p className="font-headline text-title-md sm:text-headline-md text-tertiary-container tabular-nums truncate">
+                    <p className="font-headline text-title-md sm:text-headline-md text-deep-academy-navy tabular-nums truncate">
                       {stat.value}
                     </p>
-                    <p className="font-body text-[11px] sm:text-body-sm text-primary-container leading-tight mt-0.5">
+                    <p className="font-body text-[11px] sm:text-body-sm text-on-surface-variant leading-tight mt-0.5">
                       {stat.label}
                     </p>
                   </div>
@@ -132,7 +143,7 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
 
             {/* Right Layered Editorial Frame (Desktop) */}
             <div className="hidden lg:block lg:col-span-5 relative">
-              <div className="rounded-xl overflow-hidden border border-mist-blue/30 shadow-xl bg-charcoal-ink">
+              <div className="rounded-2xl overflow-hidden border border-outline-variant shadow-xl bg-pure-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={homePage.hero.heroImageUrl}
@@ -142,7 +153,7 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
               </div>
 
               {/* Floating Google Meet Session Card */}
-              <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-6 bg-surface text-on-surface rounded-lg border border-outline-variant p-4 shadow-lg flex items-center gap-4 max-w-sm">
+              <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-6 bg-surface text-on-surface rounded-xl border border-outline-variant p-4 shadow-lg flex items-center gap-4 max-w-sm">
                 <div className="w-11 h-11 rounded-md bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0">
                   <span
                     className="material-symbols-outlined text-headline-sm"
@@ -183,19 +194,10 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
                     onChange={(e) => setQmGrade(e.target.value)}
                     className="w-full rounded border border-outline-variant bg-surface-container-low px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                   >
-                    <option value="V3 Bloom (Online KG School)">
-                      V3 Bloom · Online KG School
-                    </option>
-                    <option value="V3 Noor (Quran Classes)">
-                      V3 Noor · 1-to-1 Quran Classes
-                    </option>
-                    <option value="Primary (Grades 1-5)">
-                      Primary (Grades 1–5)
-                    </option>
-                    <option value="High School (Grades 6-10)">
-                      High School (Grades 6–10)
-                    </option>
-                    <option value="Higher Secondary (Grades 11-12)">
+                    <option value="Kindergarten (KG)">Kindergarten (KG)</option>
+                    <option value="Grade 3">Primary (Grades 1–5)</option>
+                    <option value="Grade 8">High School (Grades 6–10)</option>
+                    <option value="Grade 11">
                       Higher Secondary (Grades 11–12)
                     </option>
                   </select>
@@ -255,7 +257,7 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
       {/* Dedicated Online KG School (V3 Bloom) & Quran Academy (V3 Noor) Wings */}
       <SpecializedWingsSection
         section={homePage.earlyYearsSection}
-        onSelectProgram={handleSelectProgram}
+        whatsappNumber={siteSettings.whatsappNumber}
       />
 
       {/* SIGNATURE ELEMENT: 1-to-1 Google Meet Demo Experience & V3 Victory Compass */}
@@ -279,21 +281,21 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* Left: Google Meet 1-to-1 Demo Walkthrough Card */}
-            <div className="lg:col-span-7 rounded-xl bg-deep-academy-navy text-on-primary border border-mist-blue/30 shadow-xl overflow-hidden flex flex-col justify-between">
-              <div className="px-6 py-4 bg-charcoal-ink border-b border-mist-blue/25 flex flex-wrap items-center justify-between gap-3">
+            {/* Left: Google Meet 1-to-1 Demo Walkthrough Card (Crisp White & Soft Ice) */}
+            <div className="lg:col-span-7 rounded-xl bg-surface text-on-surface border border-outline-variant shadow-sm overflow-hidden flex flex-col justify-between">
+              <div className="px-6 py-4 bg-surface-container-low border-b border-outline-variant flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <span
-                    className="material-symbols-outlined text-tertiary-container text-title-lg"
+                    className="material-symbols-outlined text-classic-gold text-title-lg"
                     aria-hidden="true"
                   >
                     video_call
                   </span>
-                  <span className="font-title text-title-md text-on-primary">
+                  <span className="font-title text-title-md text-primary">
                     Google Meet · 1-to-1 Trial Session
                   </span>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-deep-academy-navy text-tertiary-container font-mono text-mono-md border border-mist-blue/30">
+                <span className="px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-mono text-mono-md border border-classic-gold/40">
                   {homePage.liveClassroom.badgeText}
                 </span>
               </div>
@@ -313,13 +315,13 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
                         onClick={() => setAgendaIdx(idx)}
                         className={
                           active
-                            ? "text-left p-4 rounded-lg bg-classic-gold text-charcoal-ink transition-colors cursor-pointer"
-                            : "text-left p-4 rounded-lg bg-charcoal-ink/50 text-on-primary border border-mist-blue/30 hover:border-tertiary-container transition-colors cursor-pointer"
+                            ? "text-left p-4 rounded-lg bg-deep-academy-navy text-on-primary transition-colors cursor-pointer shadow-xs"
+                            : "text-left p-4 rounded-lg bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary transition-colors cursor-pointer"
                         }
                       >
                         <span
                           className={`font-mono text-mono-md block ${
-                            active ? "" : "text-tertiary-container"
+                            active ? "text-tertiary-container" : "text-tertiary"
                           }`}
                         >
                           {item.time}
@@ -333,50 +335,50 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
                 </div>
 
                 {currentAgenda && (
-                  <div className="rounded-lg bg-charcoal-ink/50 border border-mist-blue/25 p-5 flex flex-col gap-2">
-                    <span className="font-mono text-mono-md text-tertiary-container">
+                  <div className="rounded-lg bg-surface-container-low border border-outline-variant p-5 flex flex-col gap-2">
+                    <span className="font-mono text-mono-md text-tertiary">
                       {currentAgenda.tag}
                     </span>
-                    <h3 className="font-headline text-headline-md text-on-primary">
+                    <h3 className="font-headline text-headline-md text-primary">
                       {currentAgenda.title}
                     </h3>
-                    <p className="font-body text-body-md text-primary-container text-pretty">
+                    <p className="font-body text-body-md text-on-surface-variant text-pretty">
                       {currentAgenda.body}
                     </p>
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-mist-blue/25">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-outline-variant">
                   <div className="flex items-center gap-2.5">
                     <span
-                      className="material-symbols-outlined text-tertiary-container text-title-md"
+                      className="material-symbols-outlined text-classic-gold text-title-md"
                       aria-hidden="true"
                     >
                       screen_share
                     </span>
-                    <span className="font-body text-body-sm text-primary-container">
+                    <span className="font-body text-body-sm text-on-surface-variant">
                       Live Screen Sharing
                     </span>
                   </div>
                   <div className="flex items-center gap-2.5">
                     <span
-                      className="material-symbols-outlined text-tertiary-container text-title-md"
+                      className="material-symbols-outlined text-classic-gold text-title-md"
                       aria-hidden="true"
                     >
                       forum
                     </span>
-                    <span className="font-body text-body-sm text-primary-container">
+                    <span className="font-body text-body-sm text-on-surface-variant">
                       Instant Doubt Clearing
                     </span>
                   </div>
                   <div className="flex items-center gap-2.5">
                     <span
-                      className="material-symbols-outlined text-tertiary-container text-title-md"
+                      className="material-symbols-outlined text-classic-gold text-title-md"
                       aria-hidden="true"
                     >
                       link
                     </span>
-                    <span className="font-body text-body-sm text-primary-container">
+                    <span className="font-body text-body-sm text-on-surface-variant">
                       Link Sent on WhatsApp
                     </span>
                   </div>
@@ -535,23 +537,23 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
               </div>
             </article>
 
-            {/* Wide Top-Right Bento Card */}
-            <article className="lg:col-span-7 rounded-xl border border-outline-variant bg-deep-academy-navy text-on-primary p-6 sm:p-8 flex flex-col justify-between gap-6">
+            {/* Wide Top-Right Bento Card (Crisp White & Soft Ice) */}
+            <article className="lg:col-span-7 rounded-xl border border-outline-variant bg-surface p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                 <div className="flex flex-col gap-2 max-w-lg">
-                  <span className="font-mono text-mono-md text-tertiary-container">
+                  <span className="font-mono text-mono-md text-tertiary">
                     {homePage.difference.wideCardTag}
                   </span>
-                  <h3 className="font-headline text-headline-md text-on-primary">
+                  <h3 className="font-headline text-headline-md text-primary">
                     {homePage.difference.wideCardTitle}
                   </h3>
-                  <p className="font-body text-body-md text-primary-container text-pretty">
+                  <p className="font-body text-body-md text-on-surface-variant text-pretty">
                     {homePage.difference.wideCardBody}
                   </p>
                 </div>
-                <div className="w-12 h-12 rounded-lg bg-charcoal-ink/50 border border-mist-blue/30 flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-lg bg-secondary-container border border-outline-variant flex items-center justify-center shrink-0">
                   <span
-                    className="material-symbols-outlined text-tertiary-container text-headline-sm"
+                    className="material-symbols-outlined text-primary text-headline-sm"
                     aria-hidden="true"
                   >
                     person_raised_hand
@@ -559,13 +561,13 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-mist-blue/25">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-outline-variant">
                 {homePage.difference.wideCardFeatures.map((feat, idx) => (
-                  <div key={idx} className="rounded-md bg-charcoal-ink/40 p-3">
-                    <p className="font-label text-label-md text-tertiary-container">
+                  <div key={idx} className="rounded-md bg-surface-container-low border border-outline-variant/60 p-3">
+                    <p className="font-label text-label-md text-primary">
                       {feat.title}
                     </p>
-                    <p className="font-body text-body-sm text-primary-container mt-1">
+                    <p className="font-body text-body-sm text-on-surface-variant mt-1">
                       {feat.subtitle}
                     </p>
                   </div>
@@ -782,12 +784,12 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
         </div>
       </section>
 
-      {/* 5. Magazine-Style Interactive Parent & Student Stories */}
-      <section id="stories" className="bg-charcoal-ink text-on-primary py-16 lg:py-24">
+      {/* 5. Magazine-Style Interactive Parent & Student Stories (White & Soft Ice) */}
+      <section id="stories" className="bg-surface text-on-surface py-16 lg:py-24 border-b border-outline-variant">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5">
-              <div className="rounded-xl overflow-hidden border border-mist-blue/30 shadow-xl">
+              <div className="rounded-xl overflow-hidden border border-outline-variant shadow-md">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={homePage.storiesSection.imageUrl}
@@ -799,7 +801,7 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
 
             <div className="lg:col-span-7 flex flex-col gap-6">
               <div
-                className="flex items-center gap-1 text-tertiary-container"
+                className="flex items-center gap-1 text-classic-gold"
                 aria-label="5 out of 5 stars"
               >
                 {[0, 1, 2, 3, 4].map((star) => (
@@ -816,14 +818,14 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
 
               {currentStory && (
                 <>
-                  <blockquote className="font-headline text-headline-md text-on-primary text-pretty leading-relaxed">
+                  <blockquote className="font-headline text-headline-md text-deep-academy-navy text-pretty leading-relaxed">
                     {currentStory.quote}
                   </blockquote>
                   <div>
-                    <p className="font-title text-title-md text-tertiary-container">
+                    <p className="font-title text-title-md text-primary">
                       {currentStory.author}
                     </p>
-                    <p className="font-body text-body-sm text-primary-container">
+                    <p className="font-body text-body-sm text-on-surface-variant">
                       {currentStory.role}
                     </p>
                   </div>
@@ -831,7 +833,7 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
               )}
 
               <div
-                className="flex flex-wrap gap-2 pt-4 border-t border-mist-blue/25"
+                className="flex flex-wrap gap-2 pt-4 border-t border-outline-variant"
                 role="group"
                 aria-label="Switch parent and student stories"
               >
@@ -844,8 +846,8 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
                       onClick={() => setStoryIdx(idx)}
                       className={
                         active
-                          ? "px-4 py-2 rounded-full bg-classic-gold text-charcoal-ink font-label text-label-md transition-colors cursor-pointer"
-                          : "px-4 py-2 rounded-full bg-deep-academy-navy text-primary-container border border-mist-blue/30 font-label text-label-md hover:text-on-primary transition-colors cursor-pointer"
+                          ? "px-4 py-2 rounded-full bg-deep-academy-navy text-on-primary font-label text-label-md transition-colors cursor-pointer"
+                          : "px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md hover:border-primary transition-colors cursor-pointer"
                       }
                     >
                       {t.pillLabel}
@@ -865,15 +867,15 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div className="lg:col-span-5 rounded-xl bg-deep-academy-navy text-on-primary p-8 flex flex-col justify-between gap-8">
+            <div className="lg:col-span-5 rounded-xl bg-surface border border-outline-variant p-8 flex flex-col justify-between gap-8 shadow-xs">
               <div className="flex flex-col gap-4">
-                <span className="font-label text-label-md text-tertiary-container uppercase tracking-wider">
+                <span className="font-label text-label-md text-tertiary uppercase tracking-wider">
                   {homePage.demoSection.eyebrow}
                 </span>
-                <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-primary text-balance">
+                <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-academy-navy text-balance">
                   {homePage.demoSection.title}
                 </h2>
-                <p className="font-body text-body-md text-primary-container text-pretty">
+                <p className="font-body text-body-md text-on-surface-variant text-pretty">
                   {homePage.demoSection.subtitle}
                 </p>
 
@@ -881,12 +883,12 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
                   {homePage.demoSection.bullets.map((bullet, idx) => (
                     <li key={idx} className="flex items-center gap-3">
                       <span
-                        className="material-symbols-outlined text-tertiary-container text-title-lg"
+                        className="material-symbols-outlined text-classic-gold text-title-lg"
                         aria-hidden="true"
                       >
                         check_circle
                       </span>
-                      <span className="font-body text-body-md text-on-primary">
+                      <span className="font-body text-body-md text-on-surface">
                         {bullet}
                       </span>
                     </li>
@@ -894,37 +896,37 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
                 </ul>
               </div>
 
-              <div className="pt-6 border-t border-mist-blue/30 flex flex-col gap-3">
+              <div className="pt-6 border-t border-outline-variant flex flex-col gap-3">
                 <div className="flex items-center gap-3">
                   <span
-                    className="material-symbols-outlined text-tertiary-container text-title-md"
+                    className="material-symbols-outlined text-primary text-title-md"
                     aria-hidden="true"
                   >
                     call
                   </span>
-                  <span className="font-mono text-mono-md text-on-primary tabular-nums">
+                  <span className="font-mono text-mono-md text-primary tabular-nums">
                     {siteSettings.phone}
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
                   <span
-                    className="material-symbols-outlined text-tertiary-container text-title-md"
+                    className="material-symbols-outlined text-primary text-title-md"
                     aria-hidden="true"
                   >
                     mail
                   </span>
-                  <span className="font-body text-body-sm text-primary-container">
+                  <span className="font-body text-body-sm text-on-surface-variant">
                     {siteSettings.email}
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
                   <span
-                    className="material-symbols-outlined text-tertiary-container text-title-md"
+                    className="material-symbols-outlined text-primary text-title-md"
                     aria-hidden="true"
                   >
                     schedule
                   </span>
-                  <span className="font-body text-body-sm text-primary-container">
+                  <span className="font-body text-body-sm text-on-surface-variant">
                     {siteSettings.operatingHours}
                   </span>
                 </div>

@@ -14,20 +14,20 @@ export default async function CoursesPage() {
       <SiteHeader settings={siteSettings} />
 
       <main className="flex-1 overflow-x-hidden">
-        {/* Hero Banner */}
-        <section className="bg-deep-academy-navy text-on-primary py-16 lg:py-20">
+        {/* Hero Banner (White & Soft Ice Editorial) */}
+        <section className="bg-gradient-to-b from-soft-ice-tint via-pure-white to-pure-white text-on-surface py-14 lg:py-20 border-b border-outline-variant/60">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl flex flex-col gap-5">
-              <span className="font-label text-label-md text-tertiary-container uppercase tracking-wider">
+              <span className="font-label text-label-md text-tertiary uppercase tracking-wider">
                 {coursesPage.eyebrow}
               </span>
-              <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
+              <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-deep-academy-navy text-balance">
                 {coursesPage.headlinePrefix}{" "}
-                <em className="italic text-tertiary-container font-normal">
+                <em className="italic text-tertiary font-normal">
                   {coursesPage.headlineHighlight}
                 </em>
               </h1>
-              <p className="font-body text-body-lg text-primary-container text-pretty">
+              <p className="font-body text-body-lg text-on-surface-variant text-pretty">
                 {coursesPage.subtitle}
               </p>
             </div>

@@ -83,39 +83,39 @@ export function ProgramCarousel({
           </p>
         </div>
 
-        {/* Unique Editorial Spotlight Deck */}
+        {/* Crisp White & Soft Ice Editorial Spotlight Deck */}
         <div
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="relative rounded-2xl bg-charcoal-ink text-on-primary border border-mist-blue/25 shadow-2xl overflow-hidden"
+          className="relative rounded-2xl bg-gradient-to-br from-surface-container-low via-pure-white to-tertiary-container/30 text-on-surface border border-outline-variant shadow-xl overflow-hidden"
         >
-          {/* Subtle Top Gold Hairline */}
+          {/* Subtle Top Gold & Navy Accent Hairline */}
           <div className="h-1 w-full bg-gradient-to-r from-deep-academy-navy via-classic-gold to-deep-academy-navy" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center p-5 sm:p-8 lg:p-12">
             {/* Left Editorial Content (7 cols) */}
-            <div className="lg:col-span-7 flex flex-col gap-5 order-2 lg:order-1">
+            <div className="lg:col-span-7 flex flex-col gap-5 order-2 lg:order-1 min-w-0">
               <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-deep-academy-navy border border-classic-gold/50 font-mono text-label-sm text-tertiary-container tracking-wider">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tertiary-container border border-classic-gold/40 font-mono text-label-sm text-on-tertiary-container tracking-wider">
                   <span className="w-2 h-2 rounded-full bg-classic-gold" />
                   {activeSlide.badge}
                 </span>
-                <span className="font-mono text-mono-md text-mist-blue tabular-nums">
+                <span className="font-mono text-mono-md text-secondary tabular-nums">
                   {String(safeIdx + 1).padStart(2, "0")} /{" "}
                   {String(count).padStart(2, "0")}
                 </span>
               </div>
 
               <div>
-                <h3 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-primary text-balance">
+                <h3 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-deep-academy-navy text-balance">
                   {activeSlide.title}
                 </h3>
-                <p className="font-title text-title-md text-tertiary-container mt-1.5">
+                <p className="font-title text-title-md text-tertiary mt-1.5">
                   {activeSlide.subtitle}
                 </p>
               </div>
 
-              <p className="font-body text-body-md sm:text-body-lg text-primary-container text-pretty max-w-xl">
+              <p className="font-body text-body-md sm:text-body-lg text-on-surface-variant text-pretty max-w-xl">
                 {activeSlide.description}
               </p>
 
@@ -124,10 +124,10 @@ export function ProgramCarousel({
                 {activeSlide.highlights.map((hl, idx) => (
                   <span
                     key={idx}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-deep-academy-navy/90 border border-mist-blue/25 font-label text-label-sm text-on-primary"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-outline-variant font-label text-label-sm text-primary shadow-2xs"
                   >
                     <span
-                      className="material-symbols-outlined text-tertiary-container text-body-md"
+                      className="material-symbols-outlined text-classic-gold text-body-md"
                       aria-hidden="true"
                     >
                       check_circle
@@ -138,7 +138,7 @@ export function ProgramCarousel({
               </div>
 
               {/* Actions & Controls */}
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-mist-blue/20">
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-outline-variant">
                 <button
                   type="button"
                   onClick={() =>
@@ -147,7 +147,7 @@ export function ProgramCarousel({
                       activeSlide.prefillSubject
                     )
                   }
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-classic-gold text-charcoal-ink font-label text-label-lg hover:bg-tertiary-container transition-colors cursor-pointer min-h-[44px]"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-deep-academy-navy text-on-primary font-label text-label-md sm:text-label-lg hover:bg-secondary transition-colors cursor-pointer min-h-[44px] shadow-sm"
                 >
                   <span>{activeSlide.ctaText}</span>
                   <span
@@ -163,7 +163,7 @@ export function ProgramCarousel({
                     type="button"
                     onClick={goPrev}
                     aria-label="Previous program"
-                    className="w-11 h-11 rounded-full border border-mist-blue/40 bg-deep-academy-navy/60 text-on-primary hover:bg-classic-gold hover:text-charcoal-ink hover:border-classic-gold transition-colors flex items-center justify-center cursor-pointer"
+                    className="w-11 h-11 rounded-full border border-outline-variant bg-surface text-primary hover:bg-deep-academy-navy hover:text-on-primary hover:border-deep-academy-navy transition-colors flex items-center justify-center cursor-pointer shadow-2xs"
                   >
                     <span className="material-symbols-outlined" aria-hidden="true">
                       chevron_left
@@ -173,7 +173,7 @@ export function ProgramCarousel({
                     type="button"
                     onClick={goNext}
                     aria-label="Next program"
-                    className="w-11 h-11 rounded-full border border-mist-blue/40 bg-deep-academy-navy/60 text-on-primary hover:bg-classic-gold hover:text-charcoal-ink hover:border-classic-gold transition-colors flex items-center justify-center cursor-pointer"
+                    className="w-11 h-11 rounded-full border border-outline-variant bg-surface text-primary hover:bg-deep-academy-navy hover:text-on-primary hover:border-deep-academy-navy transition-colors flex items-center justify-center cursor-pointer shadow-2xs"
                   >
                     <span className="material-symbols-outlined" aria-hidden="true">
                       chevron_right
@@ -185,14 +185,13 @@ export function ProgramCarousel({
 
             {/* Right Stacked Card-Deck Visual (5 cols) */}
             <div className="lg:col-span-5 order-1 lg:order-2 flex items-center justify-center">
-              <div className="relative w-full max-w-[340px] sm:max-w-[380px] mx-auto">
-                {/* Peeking Next Card Behind */}
+              <div className="relative w-full max-w-[320px] sm:max-w-[360px] mx-auto">
                 {count > 1 && (
                   <button
                     type="button"
                     onClick={goNext}
                     aria-label={`Preview next: ${nextSlide.title}`}
-                    className="hidden sm:block absolute inset-0 translate-x-4 translate-y-3 rotate-3 scale-95 rounded-2xl overflow-hidden border border-mist-blue/30 opacity-45 hover:opacity-70 transition-opacity cursor-pointer"
+                    className="hidden sm:block absolute inset-0 translate-x-4 translate-y-3 rotate-3 scale-95 rounded-2xl overflow-hidden border border-outline-variant opacity-50 hover:opacity-80 transition-opacity cursor-pointer bg-surface"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -203,8 +202,7 @@ export function ProgramCarousel({
                   </button>
                 )}
 
-                {/* Active Poster Card */}
-                <div className="relative rounded-2xl overflow-hidden border-2 border-classic-gold/70 shadow-2xl bg-pure-white aspect-[4/5] sm:aspect-[4/4.6]">
+                <div className="relative rounded-2xl overflow-hidden border-2 border-classic-gold/60 shadow-xl bg-pure-white aspect-[4/5] sm:aspect-[4/4.5]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={activeSlide.imageUrl}
@@ -217,7 +215,7 @@ export function ProgramCarousel({
           </div>
 
           {/* Bottom Interactive Slide Dock */}
-          <div className="bg-deep-academy-navy/80 border-t border-mist-blue/20 px-4 sm:px-8 py-3.5 flex items-center gap-2.5 overflow-x-auto">
+          <div className="bg-surface-container-low border-t border-outline-variant px-4 sm:px-8 py-3.5 flex items-center gap-2.5 overflow-x-auto">
             {slides.map((s, idx) => {
               const active = idx === safeIdx;
               return (
@@ -227,8 +225,8 @@ export function ProgramCarousel({
                   onClick={() => setActiveIdx(idx)}
                   className={
                     active
-                      ? "flex items-center gap-2.5 px-3.5 py-2 rounded-lg bg-classic-gold text-charcoal-ink font-label text-label-sm whitespace-nowrap transition-colors cursor-pointer shrink-0"
-                      : "flex items-center gap-2.5 px-3.5 py-2 rounded-lg bg-charcoal-ink/60 text-primary-container border border-mist-blue/20 hover:border-classic-gold/50 font-label text-label-sm whitespace-nowrap transition-colors cursor-pointer shrink-0"
+                      ? "flex items-center gap-2.5 px-3.5 py-2 rounded-lg bg-deep-academy-navy text-on-primary font-label text-label-sm whitespace-nowrap transition-colors cursor-pointer shrink-0 shadow-2xs"
+                      : "flex items-center gap-2.5 px-3.5 py-2 rounded-lg bg-surface text-on-surface-variant border border-outline-variant hover:border-primary font-label text-label-sm whitespace-nowrap transition-colors cursor-pointer shrink-0"
                   }
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}

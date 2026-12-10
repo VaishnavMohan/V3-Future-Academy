@@ -15,20 +15,20 @@ export default async function AboutPage() {
       <SiteHeader settings={siteSettings} />
 
       <main className="flex-1 overflow-x-hidden">
-        {/* Hero Banner */}
-        <section className="bg-deep-academy-navy text-on-primary py-16 lg:py-20">
+        {/* Hero Banner (White & Soft Ice Editorial) */}
+        <section className="bg-gradient-to-b from-soft-ice-tint via-pure-white to-pure-white text-on-surface py-14 lg:py-20 border-b border-outline-variant/60">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl flex flex-col gap-5">
-              <span className="font-label text-label-md text-tertiary-container uppercase tracking-wider">
+              <span className="font-label text-label-md text-tertiary uppercase tracking-wider">
                 {aboutPage.eyebrow}
               </span>
-              <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
+              <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-deep-academy-navy text-balance">
                 {aboutPage.headlinePrefix}{" "}
-                <em className="italic text-tertiary-container font-normal">
+                <em className="italic text-tertiary font-normal">
                   {aboutPage.headlineHighlight}
                 </em>
               </h1>
-              <p className="font-body text-body-lg text-primary-container text-pretty">
+              <p className="font-body text-body-lg text-on-surface-variant text-pretty">
                 {aboutPage.subtitle}
               </p>
             </div>
@@ -88,20 +88,20 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        {/* CTA Band */}
-        <section className="bg-deep-academy-navy text-on-primary py-14">
+        {/* CTA Band (Warm Cream & White) */}
+        <section className="bg-tertiary-container/50 text-on-surface py-14 border-t border-classic-gold/30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
-              <h2 className="font-headline text-headline-md text-on-primary">
+              <h2 className="font-headline text-headline-md text-deep-academy-navy">
                 {aboutPage.ctaTitle}
               </h2>
-              <p className="font-body text-body-md text-primary-container mt-1">
+              <p className="font-body text-body-md text-on-surface-variant mt-1">
                 {aboutPage.ctaSubtitle}
               </p>
             </div>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-classic-gold text-charcoal-ink font-label text-label-lg hover:bg-tertiary-container transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-deep-academy-navy text-on-primary font-label text-label-lg hover:bg-secondary transition-colors shadow-sm"
             >
               <span>{aboutPage.ctaButtonText}</span>
               <span

@@ -6,9 +6,9 @@ export const DEFAULT_CMS_DATA: CMSData = {
     tagline: "Vision · Values · Victory",
     logoUrl: "/images/logo.png",
     utilityBannerText:
-      "1-to-1 Online Tuition (KG–12th) · V3 Bloom (KG School) · V3 Noor (Quran Learning)",
-    utilityCtaText: "Book 1-to-1 Tuition Demo →",
-    headerCtaText: "Book a Free Demo",
+      "1-to-1 Online Tuition (KG–12th) · Free 30-Min 1-to-1 Demo Available",
+    utilityCtaText: "Book 1-to-1 Free Demo →",
+    headerCtaText: "Book 1-to-1 Demo",
     phone: "+965 6591 0346",
     secondaryPhone: "+91 95446 62254",
     whatsappNumber: "96565910346",
@@ -165,9 +165,9 @@ export const DEFAULT_CMS_DATA: CMSData = {
           ],
           imageUrl: "/images/v3-bloom.jpg",
           imageAlt: "V3 Bloom Online KG School — Early Years Learning",
-          ctaText: "Explore V3 Bloom KG",
-          prefillProgram: "V3 Bloom (Online KG School)",
-          prefillSubject: "Phonics, Numeracy & Early Years",
+          ctaText: "V3 Bloom Admissions",
+          prefillProgram: "",
+          prefillSubject: "V3 Bloom — Online KG School Enquiry",
         },
         {
           id: "slide-noor",
@@ -183,9 +183,9 @@ export const DEFAULT_CMS_DATA: CMSData = {
           ],
           imageUrl: "/images/v3-noor.jpg",
           imageAlt: "V3 Noor — Explore 1-to-1 Quran Classes",
-          ctaText: "Explore V3 Noor",
-          prefillProgram: "V3 Noor (Quran Classes)",
-          prefillSubject: "Tajweed, Recitation & Memorisation",
+          ctaText: "V3 Noor Admissions",
+          prefillProgram: "",
+          prefillSubject: "V3 Noor — Quran Classes Enquiry",
         },
         {
           id: "slide-school",
@@ -257,7 +257,7 @@ export const DEFAULT_CMS_DATA: CMSData = {
             detail: "Warm feedback for parents on social & learning readiness.",
           },
         ],
-        ctaText: "Book Free KG Trial",
+        ctaText: "Enquire for V3 Bloom",
       },
       noorCard: {
         badge: "QURAN ACADEMY · V3 NOOR",
@@ -286,14 +286,14 @@ export const DEFAULT_CMS_DATA: CMSData = {
             detail: "Patient male & female mentors with parent updates.",
           },
         ],
-        ctaText: "Book Free Quran Trial",
+        ctaText: "Enquire for V3 Noor",
       },
     },
     demoSection: {
-      eyebrow: "Free 1-to-1 Trial Class",
-      title: "Book Your Free Demo Class",
+      eyebrow: "Free 1-to-1 Tuition Demo Only",
+      title: "Book Your Free 1-to-1 Demo Class",
       subtitle:
-        "Discover a better way to learn. Experience our online teaching before you enrol!",
+        "Complimentary 30-minute demo classes are available exclusively for 1-to-1 Online Tuition (KG–12th). Experience our teaching before you enrol!",
       bullets: [
         "Experienced Teachers & 1-to-1 Mentors",
         "Live Online Classes on Google Meet",
@@ -552,20 +552,19 @@ export const DEFAULT_CMS_DATA: CMSData = {
     ],
   },
   contactPage: {
-    eyebrow: "Book Your Free Demo Class",
-    title: "Book Your Free Demo Class",
+    eyebrow: "Free Demo exclusively for 1-to-1 Online Tuition (KG–12th)",
+    title: "Book Your Free 1-to-1 Demo Class",
     subtitle:
-      "Discover a better way to learn. Experience our online teaching before you enrol!",
+      "Complimentary 30-minute demo classes are available for 1-to-1 Online Tuition (KG–12th). For V3 Bloom or V3 Noor admissions, message us directly on WhatsApp.",
     detailsTitle: "Official Contact Details",
-    detailsSubtitle: "Instant support for parents and students.",
-    formSubmitText: "Submit Demo Request",
+    detailsSubtitle: "Direct admissions & support for all programs.",
+    formSubmitText: "Submit 1-to-1 Demo Request",
     formSuccessText:
-      "Thank you for choosing V3 Future Academy. Our team will contact you shortly to confirm your demo class.",
+      "Thank you for choosing V3 Future Academy. Our team will contact you shortly to confirm your 1-to-1 demo class.",
     formNoteText:
-      "Thank you for choosing V3 Future Academy. Our team will contact you shortly to confirm your demo class.",
+      "Complimentary 30-min demo is exclusively for 1-to-1 Online Tuition (KG–12th).",
     gradeOptions: [
-      "V3 Bloom (Online KG School)",
-      "V3 Noor (Quran Classes)",
+      "Kindergarten (KG)",
       "Grade 1",
       "Grade 2",
       "Grade 3",
@@ -585,8 +584,6 @@ export const DEFAULT_CMS_DATA: CMSData = {
       "IGCSE / Cambridge",
       "State Board",
       "IB",
-      "V3 Bloom (Early Years KG)",
-      "V3 Noor (Quran & Tajweed)",
     ],
     subjectOptions: [
       "Mathematics",
@@ -596,8 +593,6 @@ export const DEFAULT_CMS_DATA: CMSData = {
       "Social Science",
       "Computer Science",
       "Accountancy & Economics",
-      "Phonics, Numeracy & Early Years",
-      "Tajweed, Recitation & Memorisation",
       "All Subjects",
     ],
     trustBadges: [

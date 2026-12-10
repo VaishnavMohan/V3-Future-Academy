@@ -13,15 +13,15 @@ export default async function PrivacyPolicyPage() {
       <SiteHeader settings={siteSettings} />
 
       <main className="flex-1 overflow-x-hidden">
-        <section className="bg-deep-academy-navy text-on-primary py-12 lg:py-16">
+        <section className="bg-gradient-to-b from-soft-ice-tint via-pure-white to-pure-white text-on-surface py-12 lg:py-16 border-b border-outline-variant/60">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <span className="font-label text-label-md text-tertiary-container uppercase tracking-wider">
+            <span className="font-label text-label-md text-tertiary uppercase tracking-wider">
               Legal &amp; Trust
             </span>
-            <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-primary mt-2">
+            <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-deep-academy-navy mt-2">
               Privacy Policy
             </h1>
-            <p className="font-body text-body-md text-primary-container mt-2">
+            <p className="font-body text-body-md text-on-surface-variant mt-2">
               Last updated: December 2026 · {siteSettings.brandName}
             </p>
           </div>

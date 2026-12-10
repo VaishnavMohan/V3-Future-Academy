@@ -4,13 +4,21 @@ import { EarlyYearsSection } from "@/lib/cms-types";
 
 interface SpecializedWingsSectionProps {
   section: EarlyYearsSection;
-  onSelectProgram: (program: string, subject: string) => void;
+  whatsappNumber: string;
 }
 
 export function SpecializedWingsSection({
   section,
-  onSelectProgram,
+  whatsappNumber,
 }: SpecializedWingsSectionProps) {
+  const cleanWa = whatsappNumber.replace(/[^0-9]/g, "");
+  const bloomWaUrl = `https://wa.me/${cleanWa}?text=${encodeURIComponent(
+    "Hello! I would like to enquire about V3 Bloom (Online KG School) admissions."
+  )}`;
+  const noorWaUrl = `https://wa.me/${cleanWa}?text=${encodeURIComponent(
+    "Hello! I would like to enquire about V3 Noor (1-to-1 Quran Classes) admissions."
+  )}`;
+
   return (
     <section
       id="specialized-wings"
@@ -32,7 +40,7 @@ export function SpecializedWingsSection({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-          {/* V3 Bloom — Online KG School Card */}
+          {/* V3 Bloom — Online KG School Card (White & Warm Gold) */}
           <article className="rounded-2xl border border-classic-gold/40 bg-surface shadow-sm overflow-hidden flex flex-col justify-between">
             <div>
               <div className="bg-tertiary-container/70 px-6 py-4 border-b border-classic-gold/30 flex flex-wrap items-center justify-between gap-2">
@@ -46,7 +54,7 @@ export function SpecializedWingsSection({
 
               <div className="p-6 sm:p-8 flex flex-col gap-5">
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-                  <div className="sm:col-span-5 rounded-xl overflow-hidden border border-outline-variant aspect-[4/5] bg-surface-container-low">
+                  <div className="sm:col-span-5 rounded-xl overflow-hidden border border-outline-variant aspect-[4/3] sm:aspect-[4/5] bg-surface-container-low">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={section.kgCard.imageUrl}
@@ -86,15 +94,11 @@ export function SpecializedWingsSection({
             </div>
 
             <div className="px-6 sm:px-8 pb-6 pt-2">
-              <button
-                type="button"
-                onClick={() =>
-                  onSelectProgram(
-                    "V3 Bloom (Online KG School)",
-                    "Phonics, Numeracy & Early Years"
-                  )
-                }
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-classic-gold text-charcoal-ink font-label text-label-lg hover:bg-tertiary-container transition-colors cursor-pointer min-h-[44px]"
+              <a
+                href={bloomWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-classic-gold text-charcoal-ink font-label text-label-lg hover:bg-tertiary-container transition-colors min-h-[44px]"
               >
                 <span>{section.kgCard.ctaText}</span>
                 <span
@@ -103,25 +107,25 @@ export function SpecializedWingsSection({
                 >
                   arrow_forward
                 </span>
-              </button>
+              </a>
             </div>
           </article>
 
-          {/* V3 Noor — 1-to-1 Quran Classes Card */}
-          <article className="rounded-2xl border border-mist-blue/40 bg-deep-academy-navy text-on-primary shadow-sm overflow-hidden flex flex-col justify-between">
+          {/* V3 Noor — 1-to-1 Quran Classes Card (White & Soft Ice) */}
+          <article className="rounded-2xl border border-outline-variant bg-surface shadow-sm overflow-hidden flex flex-col justify-between">
             <div>
-              <div className="bg-charcoal-ink/80 px-6 py-4 border-b border-mist-blue/25 flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-mono-md text-tertiary-container">
+              <div className="bg-secondary-container px-6 py-4 border-b border-outline-variant flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-mono-md text-primary">
                   {section.noorCard.badge}
                 </span>
-                <span className="px-3 py-1 rounded-full bg-deep-academy-navy text-primary-container font-label text-label-sm border border-mist-blue/30">
+                <span className="px-3 py-1 rounded-full bg-surface text-primary font-label text-label-sm border border-outline-variant">
                   {section.noorCard.subtitle}
                 </span>
               </div>
 
               <div className="p-6 sm:p-8 flex flex-col gap-5">
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-                  <div className="sm:col-span-5 rounded-xl overflow-hidden border border-mist-blue/30 aspect-[4/5] bg-pure-white">
+                  <div className="sm:col-span-5 rounded-xl overflow-hidden border border-outline-variant aspect-[4/3] sm:aspect-[4/5] bg-surface-container-low">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={section.noorCard.imageUrl}
@@ -130,13 +134,13 @@ export function SpecializedWingsSection({
                     />
                   </div>
                   <div className="sm:col-span-7 flex flex-col gap-2.5">
-                    <h3 className="font-headline text-headline-md text-on-primary text-balance">
+                    <h3 className="font-headline text-headline-md text-primary text-balance">
                       {section.noorCard.title}
                     </h3>
-                    <p className="font-body text-body-md text-primary-container text-pretty">
+                    <p className="font-body text-body-md text-on-surface-variant text-pretty">
                       {section.noorCard.description}
                     </p>
-                    <p className="font-mono text-label-sm text-tertiary-container pt-1">
+                    <p className="font-mono text-label-sm text-secondary pt-1">
                       {section.noorCard.sessionFormat}
                     </p>
                   </div>
@@ -146,12 +150,12 @@ export function SpecializedWingsSection({
                   {section.noorCard.pillars.map((p, idx) => (
                     <div
                       key={idx}
-                      className="p-3.5 rounded-lg bg-charcoal-ink/50 border border-mist-blue/25"
+                      className="p-3.5 rounded-lg bg-surface-container-low border border-outline-variant"
                     >
-                      <p className="font-title text-body-md font-semibold text-tertiary-container">
+                      <p className="font-title text-body-md font-semibold text-primary">
                         {p.title}
                       </p>
-                      <p className="font-body text-body-sm text-primary-container mt-0.5">
+                      <p className="font-body text-body-sm text-on-surface-variant mt-0.5">
                         {p.detail}
                       </p>
                     </div>
@@ -161,15 +165,11 @@ export function SpecializedWingsSection({
             </div>
 
             <div className="px-6 sm:px-8 pb-6 pt-2">
-              <button
-                type="button"
-                onClick={() =>
-                  onSelectProgram(
-                    "V3 Noor (Quran Classes)",
-                    "Tajweed, Recitation & Memorisation"
-                  )
-                }
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-classic-gold text-charcoal-ink font-label text-label-lg hover:bg-tertiary-container transition-colors cursor-pointer min-h-[44px]"
+              <a
+                href={noorWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-deep-academy-navy text-on-primary font-label text-label-lg hover:bg-secondary transition-colors min-h-[44px]"
               >
                 <span>{section.noorCard.ctaText}</span>
                 <span
@@ -178,7 +178,7 @@ export function SpecializedWingsSection({
                 >
                   arrow_forward
                 </span>
-              </button>
+              </a>
             </div>
           </article>
         </div>

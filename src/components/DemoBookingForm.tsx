@@ -15,8 +15,7 @@ interface DemoBookingFormProps {
 }
 
 const DEFAULT_GRADES = [
-  "V3 Bloom (Online KG School)",
-  "V3 Noor (Quran Classes)",
+  "Kindergarten (KG)",
   "Grade 1",
   "Grade 2",
   "Grade 3",
@@ -37,8 +36,6 @@ const DEFAULT_CURRICULA = [
   "IGCSE / Cambridge",
   "State Board",
   "IB",
-  "V3 Bloom (Early Years KG)",
-  "V3 Noor (Quran & Tajweed)",
 ];
 
 const DEFAULT_SUBJECTS = [
@@ -49,8 +46,6 @@ const DEFAULT_SUBJECTS = [
   "Social Science",
   "Computer Science",
   "Accountancy & Economics",
-  "Phonics, Numeracy & Early Years",
-  "Tajweed, Recitation & Memorisation",
   "All Subjects",
 ];
 

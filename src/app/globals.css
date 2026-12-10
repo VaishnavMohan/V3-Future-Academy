@@ -51,39 +51,39 @@
   --spacing-page-margin: 24px;
 
   /* Typography Scale */
-  --text-display-lg: 56px;
+  --text-display-lg: 50px;
   --text-display-lg--line-height: 62px;
-  --text-display-lg--letter-spacing: -0.75px;
+  --text-display-lg--letter-spacing: -0.25px;
   --text-display-lg--font-weight: 600;
 
-  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile: 30px;
   --text-display-lg-mobile--line-height: 38px;
-  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--letter-spacing: -0.2px;
   --text-display-lg-mobile--font-weight: 600;
 
-  --text-display-md: 44px;
+  --text-display-md: 40px;
   --text-display-md--line-height: 50px;
-  --text-display-md--letter-spacing: -0.5px;
+  --text-display-md--letter-spacing: -0.2px;
   --text-display-md--font-weight: 600;
 
   --text-display-md-mobile: 28px;
-  --text-display-md-mobile--line-height: 34px;
-  --text-display-md-mobile--letter-spacing: -0.25px;
+  --text-display-md-mobile--line-height: 36px;
+  --text-display-md-mobile--letter-spacing: -0.15px;
   --text-display-md-mobile--font-weight: 600;
 
-  --text-headline-lg: 36px;
-  --text-headline-lg--line-height: 42px;
-  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg: 34px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--letter-spacing: -0.15px;
   --text-headline-lg--font-weight: 600;
 
   --text-headline-lg-mobile: 26px;
-  --text-headline-lg-mobile--line-height: 32px;
-  --text-headline-lg-mobile--letter-spacing: -0.2px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: -0.1px;
   --text-headline-lg-mobile--font-weight: 600;
 
-  --text-headline-md: 28px;
-  --text-headline-md--line-height: 34px;
-  --text-headline-md--letter-spacing: -0.15px;
+  --text-headline-md: 26px;
+  --text-headline-md--line-height: 35px;
+  --text-headline-md--letter-spacing: -0.1px;
   --text-headline-md--font-weight: 600;
 
   --text-headline-sm: 20px;

@@ -1,15 +1,19 @@
 {
-  "totalViews": 0,
+  "totalViews": 1,
   "uniqueVisitors": [
     "v_1796749111462_qi61rr"
   ],
-  "pageViews": {},
+  "pageViews": {
+    "/": 1
+  },
   "ctaClicks": {},
   "devices": {
     "mobile": 0,
-    "desktop": 0
+    "desktop": 1
   },
-  "sources": {},
+  "sources": {
+    "Direct": 1
+  },
   "daily": {
     "2026-12-08": {
       "date": "2026-12-08",
@@ -25,19 +29,53 @@
         "desktop": 0
       },
       "sources": {}
+    },
+    "2026-12-09": {
+      "date": "2026-12-09",
+      "views": 0,
+      "uniqueVisitors": [
+        "v_1796749111462_qi61rr"
+      ],
+      "clicks": 0,
+      "pageViews": {},
+      "ctaClicks": {},
+      "devices": {
+        "mobile": 0,
+        "desktop": 0
+      },
+      "sources": {}
+    },
+    "2026-12-10": {
+      "date": "2026-12-10",
+      "views": 1,
+      "uniqueVisitors": [
+        "v_1796749111462_qi61rr"
+      ],
+      "clicks": 0,
+      "pageViews": {
+        "/": 1
+      },
+      "ctaClicks": {},
+      "devices": {
+        "mobile": 0,
+        "desktop": 1
+      },
+      "sources": {
+        "Direct": 1
+      }
     }
   },
   "activeSessions": {
     "s_1796749111465_f0xqll": {
       "path": "/why-choose-us",
-      "lastSeen": 1796758939563,
+      "lastSeen": 1796870884137,
       "device": "desktop"
     },
     "s_1796749111538_pkea26": {
-      "path": "/privacy-policy",
-      "lastSeen": 1796758999561,
+      "path": "/",
+      "lastSeen": 1796870923746,
       "device": "desktop"
     }
   },
-  "updatedAt": "2026-12-08T19:43:19.561Z"
+  "updatedAt": "2026-12-10T02:48:43.746Z"
 }
