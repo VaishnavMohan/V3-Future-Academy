@@ -1,13 +1,13 @@
 {
-  "totalViews": 14,
+  "totalViews": 18,
   "uniqueVisitors": [
     "v_1796749111462_qi61rr"
   ],
   "pageViews": {
-    "/": 10,
+    "/": 11,
     "/about": 1,
-    "/why-choose-us": 2,
-    "/contact": 1
+    "/why-choose-us": 4,
+    "/contact": 2
   },
   "ctaClicks": {
     "Explore Programs": 1,
@@ -16,10 +16,10 @@
   },
   "devices": {
     "mobile": 0,
-    "desktop": 14
+    "desktop": 18
   },
   "sources": {
-    "Direct": 14
+    "Direct": 18
   },
   "daily": {
     "2026-12-08": {
@@ -54,7 +54,7 @@
     },
     "2026-12-10": {
       "date": "2026-12-10",
-      "views": 14,
+      "views": 17,
       "uniqueVisitors": [
         "v_1796749111462_qi61rr"
       ],
@@ -62,8 +62,8 @@
       "pageViews": {
         "/": 10,
         "/about": 1,
-        "/why-choose-us": 2,
-        "/contact": 1
+        "/why-choose-us": 4,
+        "/contact": 2
       },
       "ctaClicks": {
         "Explore Programs": 1,
@@ -72,19 +72,38 @@
       },
       "devices": {
         "mobile": 0,
-        "desktop": 14
+        "desktop": 17
       },
       "sources": {
-        "Direct": 14
+        "Direct": 17
+      }
+    },
+    "2026-12-11": {
+      "date": "2026-12-11",
+      "views": 1,
+      "uniqueVisitors": [
+        "v_1796749111462_qi61rr"
+      ],
+      "clicks": 0,
+      "pageViews": {
+        "/": 1
+      },
+      "ctaClicks": {},
+      "devices": {
+        "mobile": 0,
+        "desktop": 1
+      },
+      "sources": {
+        "Direct": 1
       }
     }
   },
   "activeSessions": {
-    "s_1796749111538_pkea26": {
-      "path": "/contact",
-      "lastSeen": 1796872398112,
+    "s_1797018058624_snkjgi": {
+      "path": "/",
+      "lastSeen": 1797018058903,
       "device": "desktop"
     }
   },
-  "updatedAt": "2026-12-10T03:13:18.112Z"
+  "updatedAt": "2026-12-11T19:40:58.903Z"
 }

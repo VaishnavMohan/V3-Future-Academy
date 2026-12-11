@@ -79,12 +79,12 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
                 </span>
               </div>
 
-              <h1 className="font-display text-[30px] leading-[38px] sm:text-display-lg-mobile lg:text-display-lg text-deep-academy-navy text-balance">
+              <h1 className="font-display text-[30px] leading-[38px] sm:text-display-lg-mobile lg:text-display-lg text-deep-academy-navy text-balance font-bold">
                 {homePage.hero.headlinePrefix}{" "}
-                <em className="italic text-tertiary font-normal">
+                <em className="italic text-classic-gold font-semibold">
                   {homePage.hero.headlineHighlight}
-                </em>{" "}
-                {homePage.hero.headlineSuffix}
+                </em>
+                {homePage.hero.headlineSuffix ? ` ${homePage.hero.headlineSuffix}` : ""}
               </h1>
 
               {/* Mobile-First Visual Preview */}
@@ -97,8 +97,21 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
                 />
               </div>
 
-              <p className="font-body text-body-md sm:text-body-lg text-on-surface-variant max-w-prose text-pretty">
-                {homePage.hero.subheadline}
+              <p className="font-body text-body-md sm:text-body-lg text-on-surface-variant max-w-prose text-pretty leading-relaxed">
+                {homePage.hero.subheadline
+                  .split(/(\*\*.*?\*\*)/g)
+                  .map((part, idx) =>
+                    part.startsWith("**") && part.endsWith("**") ? (
+                      <strong
+                        key={idx}
+                        className="font-bold text-deep-academy-navy"
+                      >
+                        {part.slice(2, -2)}
+                      </strong>
+                    ) : (
+                      <span key={idx}>{part}</span>
+                    )
+                  )}
               </p>
 
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">

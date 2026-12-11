@@ -26,12 +26,12 @@ export const DEFAULT_CMS_DATA: CMSData = {
   },
   homePage: {
     hero: {
-      badgeText: "Vision • Values • Victory · KG to Grade 12",
-      headlinePrefix: "Personalized",
-      headlineHighlight: "Online Learning",
-      headlineSuffix: "That Shapes Tomorrow’s Scholars",
+      badgeText: "VISION • VALUES • VICTORY",
+      headlinePrefix: "Personalized Online Learning That Shapes",
+      headlineHighlight: "Tomorrow’s Scholars",
+      headlineSuffix: "",
       subheadline:
-        "Guided exclusively by our dedicated team of qualified mentors and online tutors, we offer 1-to-1 live tuition from Kindergarten to Grade 12, joyful early childhood schooling with V3 Bloom, and structured Quran learning through V3 Noor.",
+        "Guided exclusively by our dedicated team of **qualified mentors and online tutors**, we offer 1-to-1 live tuition from Kindergarten to Grade 12, joyful early childhood schooling with **V3 Bloom**, and structured Quran learning through **V3 Noor**.",
       primaryCtaText: "Book 1-to-1 Tuition Demo",
       secondaryCtaText: "Explore Programs",
       heroImageUrl: "/images/hero-tuition.jpg",

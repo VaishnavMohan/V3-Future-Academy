@@ -34,11 +34,11 @@
   --color-on-error: #FFFFFF;
 
   /* Typography Families */
-  --font-display: var(--font-crimson-pro), Georgia, serif;
-  --font-headline: var(--font-crimson-pro), Georgia, serif;
-  --font-title: var(--font-merriweather-sans), system-ui, sans-serif;
-  --font-body: var(--font-merriweather-sans), system-ui, sans-serif;
-  --font-label: var(--font-merriweather-sans), system-ui, sans-serif;
+  --font-display: var(--font-playfair-display), Georgia, serif;
+  --font-headline: var(--font-playfair-display), Georgia, serif;
+  --font-title: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  --font-body: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  --font-label: var(--font-plus-jakarta-sans), system-ui, sans-serif;
   --font-mono: var(--font-spline-sans-mono), monospace;
 
   /* Custom Spacing */

@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
-import { Crimson_Pro, Merriweather_Sans, Spline_Sans_Mono } from "next/font/google";
+import {
+  Playfair_Display,
+  Plus_Jakarta_Sans,
+  Spline_Sans_Mono,
+} from "next/font/google";
 import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import "./globals.css";
 
-const crimsonPro = Crimson_Pro({
-  variable: "--font-crimson-pro",
+const playfairDisplay = Playfair_Display({
+  variable: "--font-playfair-display",
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  weight: ["600", "700"],
   style: ["normal", "italic"],
 });
 
-const merriweatherSans = Merriweather_Sans({
-  variable: "--font-merriweather-sans",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
@@ -64,7 +68,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${crimsonPro.variable} ${merriweatherSans.variable} ${splineSansMono.variable} scroll-smooth`}
+      className={`${playfairDisplay.variable} ${plusJakartaSans.variable} ${splineSansMono.variable} scroll-smooth`}
     >
       <head>
         <link
