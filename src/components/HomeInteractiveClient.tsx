@@ -79,7 +79,7 @@ export function HomeInteractiveClient({ cms }: HomeInteractiveClientProps) {
                 </span>
               </div>
 
-              <h1 className="font-display text-[30px] leading-[38px] sm:text-display-lg-mobile lg:text-display-lg text-deep-academy-navy text-balance font-bold">
+              <h1 className="font-display text-display-lg-mobile lg:text-display-lg leading-[1.25] lg:leading-[1.24] text-deep-academy-navy text-balance font-bold tracking-[-0.01em]">
                 {homePage.hero.headlinePrefix}{" "}
                 <em className="italic text-classic-gold font-semibold">
                   {homePage.hero.headlineHighlight}
