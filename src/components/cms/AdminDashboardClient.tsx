@@ -87,6 +87,49 @@ function TextAreaField({
   );
 }
 
+function CommaListField({
+  label,
+  items,
+  onChange,
+  rows = 3,
+}: {
+  label: string;
+  items: string[];
+  onChange: (nextItems: string[]) => void;
+  rows?: number;
+}) {
+  const [draft, setDraft] = useState(items.join(", "));
+  const [focused, setFocused] = useState(false);
+
+  return (
+    <label className="flex flex-col gap-1">
+      <span className="font-label text-label-sm text-on-surface-variant">
+        {label}
+      </span>
+      <textarea
+        rows={rows}
+        value={focused ? draft : items.join(", ")}
+        onFocus={() => {
+          setDraft(items.join(", "));
+          setFocused(true);
+        }}
+        onBlur={() => setFocused(false)}
+        onChange={(e) => {
+          const v = e.target.value;
+          setDraft(v);
+          onChange(
+            v
+              .split(",")
+              .map((x) => x.trim())
+              .filter(Boolean)
+          );
+        }}
+        className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none"
+      />
+    </label>
+  );
+}
+
 export function AdminDashboardClient({
   initialCms,
   initialEnquiries,
@@ -2659,55 +2702,56 @@ export function AdminDashboardClient({
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-outline-variant">
-              <TextAreaField
-                label="Grade / Class Options (comma-separated)"
-                value={(cms.contactPage?.gradeOptions || []).join(", ")}
-                onChange={(v) =>
-                  setCms({
-                    ...cms,
-                    contactPage: {
-                      ...cms.contactPage,
-                      gradeOptions: v
-                        .split(",")
-                        .map((x) => x.trim())
-                        .filter(Boolean),
-                    },
-                  })
-                }
-              />
-              <TextAreaField
-                label="Curriculum Options (comma-separated)"
-                value={(cms.contactPage?.curriculumOptions || []).join(", ")}
-                onChange={(v) =>
-                  setCms({
-                    ...cms,
-                    contactPage: {
-                      ...cms.contactPage,
-                      curriculumOptions: v
-                        .split(",")
-                        .map((x) => x.trim())
-                        .filter(Boolean),
-                    },
-                  })
-                }
-              />
-              <TextAreaField
-                label="Subject Options (comma-separated)"
-                value={(cms.contactPage?.subjectOptions || []).join(", ")}
-                onChange={(v) =>
-                  setCms({
-                    ...cms,
-                    contactPage: {
-                      ...cms.contactPage,
-                      subjectOptions: v
-                        .split(",")
-                        .map((x) => x.trim())
-                        .filter(Boolean),
-                    },
-                  })
-                }
-              />
+            <div className="pt-4 border-t border-outline-variant flex flex-col gap-3">
+              <div>
+                <h3 className="font-headline text-title-lg text-primary">
+                  Student Information Form Dropdowns (Book a Free Demo)
+                </h3>
+                <p className="font-body text-body-sm text-on-surface-variant">
+                  Controls the Grade / Class, Curriculum, and Subject Interested In dropdowns on both the Home and Contact demo forms. Include &ldquo;Other&rdquo; to let parents type a custom value.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <CommaListField
+                  label="Grade / Class Options (comma-separated)"
+                  items={cms.contactPage?.gradeOptions || []}
+                  onChange={(nextItems) =>
+                    setCms({
+                      ...cms,
+                      contactPage: {
+                        ...cms.contactPage,
+                        gradeOptions: nextItems,
+                      },
+                    })
+                  }
+                />
+                <CommaListField
+                  label="Curriculum Options (comma-separated)"
+                  items={cms.contactPage?.curriculumOptions || []}
+                  onChange={(nextItems) =>
+                    setCms({
+                      ...cms,
+                      contactPage: {
+                        ...cms.contactPage,
+                        curriculumOptions: nextItems,
+                      },
+                    })
+                  }
+                />
+                <CommaListField
+                  label="Subject Options (comma-separated)"
+                  items={cms.contactPage?.subjectOptions || []}
+                  onChange={(nextItems) =>
+                    setCms({
+                      ...cms,
+                      contactPage: {
+                        ...cms.contactPage,
+                        subjectOptions: nextItems,
+                      },
+                    })
+                  }
+                />
+              </div>
             </div>
           </section>
         )}

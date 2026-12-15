@@ -586,6 +586,7 @@ export const DEFAULT_CMS_DATA: CMSData = {
       "IGCSE / Cambridge",
       "State Board",
       "IB",
+      "Other",
     ],
     subjectOptions: [
       "Mathematics",
@@ -596,6 +597,7 @@ export const DEFAULT_CMS_DATA: CMSData = {
       "Computer Science",
       "Accountancy & Economics",
       "All Subjects",
+      "Other",
     ],
     trustBadges: [
       { icon: "school", label: "Experienced Teachers" },

@@ -36,6 +36,7 @@ const DEFAULT_CURRICULA = [
   "IGCSE / Cambridge",
   "State Board",
   "IB",
+  "Other",
 ];
 
 const DEFAULT_SUBJECTS = [
@@ -47,6 +48,7 @@ const DEFAULT_SUBJECTS = [
   "Computer Science",
   "Accountancy & Economics",
   "All Subjects",
+  "Other",
 ];
 
 export function DemoBookingForm({
@@ -65,7 +67,9 @@ export function DemoBookingForm({
   const [studentAge, setStudentAge] = useState("");
   const [gradeSyllabus, setGradeSyllabus] = useState(prefillGrade);
   const [curriculum, setCurriculum] = useState("");
+  const [otherCurriculum, setOtherCurriculum] = useState("");
   const [subject, setSubject] = useState(prefillSubject);
+  const [otherSubject, setOtherSubject] = useState("");
   const [phone, setPhone] = useState("");
   const [preferredTime, setPreferredTime] = useState("Morning");
   const [submitting, setSubmitting] = useState(false);
@@ -89,6 +93,15 @@ export function DemoBookingForm({
     setSubmitted(false);
 
     try {
+      const resolvedCurriculum =
+        curriculum === "Other" && otherCurriculum.trim()
+          ? `Other: ${otherCurriculum.trim()}`
+          : curriculum;
+      const resolvedSubject =
+        subject === "Other" && otherSubject.trim()
+          ? `Other: ${otherSubject.trim()}`
+          : subject;
+
       const res = await fetch("/api/enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -97,8 +110,8 @@ export function DemoBookingForm({
           parentName,
           studentAge,
           gradeSyllabus,
-          curriculum,
-          subject,
+          curriculum: resolvedCurriculum,
+          subject: resolvedSubject,
           phone,
           preferredTime,
           sourcePage,
@@ -115,6 +128,8 @@ export function DemoBookingForm({
         setParentName("");
         setStudentAge("");
         setCurriculum("");
+        setOtherCurriculum("");
+        setOtherSubject("");
         setPhone("");
       }
     } catch {
@@ -238,61 +253,93 @@ export function DemoBookingForm({
             </div>
           </label>
 
-          <label className="flex flex-col gap-1">
-            <span className="font-label text-label-md text-on-surface">
-              Curriculum <span className="text-error">*</span>
-            </span>
-            <div className="relative flex items-center">
-              <span
-                aria-hidden="true"
-                className="material-symbols-outlined text-secondary text-title-md absolute left-3 pointer-events-none"
-              >
-                menu_book
+          <div className="flex flex-col gap-2">
+            <label className="flex flex-col gap-1">
+              <span className="font-label text-label-md text-on-surface">
+                Curriculum <span className="text-error">*</span>
               </span>
-              <select
-                name="curriculum"
+              <div className="relative flex items-center">
+                <span
+                  aria-hidden="true"
+                  className="material-symbols-outlined text-secondary text-title-md absolute left-3 pointer-events-none"
+                >
+                  menu_book
+                </span>
+                <select
+                  name="curriculum"
+                  required
+                  value={curriculum}
+                  onChange={(e) => {
+                    setCurriculum(e.target.value);
+                    if (e.target.value !== "Other") setOtherCurriculum("");
+                  }}
+                  className="w-full rounded border border-outline-variant bg-surface pl-10 pr-4 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                >
+                  <option value="">Select Curriculum</option>
+                  {curriculumOptions.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </label>
+            {curriculum === "Other" && (
+              <input
+                type="text"
+                name="otherCurriculum"
                 required
-                value={curriculum}
-                onChange={(e) => setCurriculum(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface pl-10 pr-4 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              >
-                <option value="">Select Curriculum</option>
-                {curriculumOptions.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </label>
+                value={otherCurriculum}
+                onChange={(e) => setOtherCurriculum(e.target.value)}
+                placeholder="Please specify curriculum (e.g., IB, American, NIOS)"
+                className="w-full rounded border border-outline-variant bg-surface px-3.5 py-2 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+              />
+            )}
+          </div>
 
-          <label className="flex flex-col gap-1">
-            <span className="font-label text-label-md text-on-surface">
-              Subject Interested In <span className="text-error">*</span>
-            </span>
-            <div className="relative flex items-center">
-              <span
-                aria-hidden="true"
-                className="material-symbols-outlined text-secondary text-title-md absolute left-3 pointer-events-none"
-              >
-                star
+          <div className="flex flex-col gap-2">
+            <label className="flex flex-col gap-1">
+              <span className="font-label text-label-md text-on-surface">
+                Subject Interested In <span className="text-error">*</span>
               </span>
-              <select
-                name="subject"
+              <div className="relative flex items-center">
+                <span
+                  aria-hidden="true"
+                  className="material-symbols-outlined text-secondary text-title-md absolute left-3 pointer-events-none"
+                >
+                  star
+                </span>
+                <select
+                  name="subject"
+                  required
+                  value={subject}
+                  onChange={(e) => {
+                    setSubject(e.target.value);
+                    if (e.target.value !== "Other") setOtherSubject("");
+                  }}
+                  className="w-full rounded border border-outline-variant bg-surface pl-10 pr-4 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                >
+                  <option value="">Select Subject</option>
+                  {mergedSubjects.map((s) => (
+                    <option key={s} value={s}>
+                      {s}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </label>
+            {subject === "Other" && (
+              <input
+                type="text"
+                name="otherSubject"
                 required
-                value={subject}
-                onChange={(e) => setSubject(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface pl-10 pr-4 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              >
-                <option value="">Select Subject</option>
-                {mergedSubjects.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </label>
+                value={otherSubject}
+                onChange={(e) => setOtherSubject(e.target.value)}
+                placeholder="Please specify subject(s)"
+                className="w-full rounded border border-outline-variant bg-surface px-3.5 py-2 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+              />
+            )}
+          </div>
         </div>
       </div>
 
