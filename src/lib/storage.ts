@@ -39,7 +39,15 @@ async function kvGet<T>(key: string): Promise<T | null> {
     if (!res.ok) return null;
     const data = (await res.json()) as { result: string | null };
     if (!data.result) return null;
-    return JSON.parse(data.result) as T;
+    let parsed: unknown = JSON.parse(data.result);
+    if (typeof parsed === "string") {
+      try {
+        parsed = JSON.parse(parsed);
+      } catch {
+        // leave as-is if not valid inner JSON
+      }
+    }
+    return parsed as T;
   } catch {
     return null;
   }
@@ -53,9 +61,9 @@ async function kvSet<T>(key: string, value: T): Promise<boolean> {
       method: "POST",
       headers: {
         Authorization: `Bearer ${kv.token}`,
-        "Content-Type": "application/json",
+        "Content-Type": "text/plain; charset=utf-8",
       },
-      body: JSON.stringify(JSON.stringify(value)),
+      body: JSON.stringify(value),
       cache: "no-store",
     });
     return res.ok;
@@ -172,7 +180,7 @@ function mergeWithDefaults(parsed: Partial<CMSData>): CMSData {
 
 export async function getCMSData(): Promise<CMSData> {
   const kvData = await kvGet<CMSData>(CMS_KV_KEY);
-  if (kvData) {
+  if (kvData && typeof kvData === "object" && !Array.isArray(kvData)) {
     return mergeWithDefaults(kvData);
   }
 
@@ -224,15 +232,16 @@ export async function saveCMSData(
 
 export async function getEnquiries(): Promise<DemoEnquiry[]> {
   const kvData = await kvGet<DemoEnquiry[]>(ENQUIRIES_KV_KEY);
-  if (kvData) {
+  if (Array.isArray(kvData)) {
     return kvData;
   }
 
   try {
     const raw = await fs.readFile(ENQUIRIES_FILE, "utf-8");
     const parsed = JSON.parse(raw) as DemoEnquiry[];
-    memoryEnquiriesCache = parsed;
-    return parsed;
+    const list = Array.isArray(parsed) ? parsed : [];
+    memoryEnquiriesCache = list;
+    return list;
   } catch {
     if (memoryEnquiriesCache) return memoryEnquiriesCache;
     return [];
@@ -283,13 +292,14 @@ export function getStorageMode(): "kv" | "local-file" {
 
 export async function getTutorApplications(): Promise<TutorApplication[]> {
   const kvData = await kvGet<TutorApplication[]>(TUTORS_KV_KEY);
-  if (kvData) return kvData;
+  if (Array.isArray(kvData)) return kvData;
 
   try {
     const raw = await fs.readFile(TUTORS_FILE, "utf-8");
     const parsed = JSON.parse(raw) as TutorApplication[];
-    memoryTutorsCache = parsed;
-    return parsed;
+    const list = Array.isArray(parsed) ? parsed : [];
+    memoryTutorsCache = list;
+    return list;
   } catch {
     if (memoryTutorsCache) return memoryTutorsCache;
     return [];

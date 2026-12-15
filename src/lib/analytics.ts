@@ -73,7 +73,17 @@ async function kvGet(): Promise<AnalyticsData | null> {
     if (!res.ok) return null;
     const data = (await res.json()) as { result: string | null };
     if (!data.result) return null;
-    return JSON.parse(data.result) as AnalyticsData;
+    let parsed: unknown = JSON.parse(data.result);
+    if (typeof parsed === "string") {
+      try {
+        parsed = JSON.parse(parsed);
+      } catch {
+        return null;
+      }
+    }
+    return typeof parsed === "object" && parsed !== null
+      ? (parsed as AnalyticsData)
+      : null;
   } catch {
     return null;
   }
@@ -87,9 +97,9 @@ async function kvSet(value: AnalyticsData): Promise<void> {
       method: "POST",
       headers: {
         Authorization: `Bearer ${kv.token}`,
-        "Content-Type": "application/json",
+        "Content-Type": "text/plain; charset=utf-8",
       },
-      body: JSON.stringify(JSON.stringify(value)),
+      body: JSON.stringify(value),
       cache: "no-store",
     });
   } catch {
