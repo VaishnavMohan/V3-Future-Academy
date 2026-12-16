@@ -79,7 +79,8 @@ export function SpecializedWingsSection({
         "bg-gradient-to-br from-[#FFF5DE] via-[#FFFBF2] to-pure-white border-b border-classic-gold/30",
       medallionClass:
         "bg-classic-gold text-charcoal-ink ring-4 ring-[#FFF0CC]",
-      kickerPillClass: "bg-classic-gold text-charcoal-ink",
+      kickerPillClass:
+        "bg-gradient-to-r from-classic-gold via-[#D2AC62] to-classic-gold text-charcoal-ink ring-2 ring-[#F5DFAA] shadow-xs",
       accentWordClass: "text-[#9A7228]",
       subtitlePillClass:
         "bg-pure-white text-deep-academy-navy border-classic-gold/45",
@@ -109,7 +110,8 @@ export function SpecializedWingsSection({
         "bg-gradient-to-br from-[#EAF2FC] via-[#F4F8FE] to-pure-white border-b border-mist-blue/40",
       medallionClass:
         "bg-deep-academy-navy text-tertiary-container ring-4 ring-[#DDE9F7]",
-      kickerPillClass: "bg-deep-academy-navy text-pure-white",
+      kickerPillClass:
+        "bg-gradient-to-r from-deep-academy-navy via-[#295989] to-deep-academy-navy text-tertiary-container ring-2 ring-mist-blue/40 shadow-xs",
       accentWordClass: "text-classic-gold",
       subtitlePillClass:
         "bg-pure-white text-deep-academy-navy border-mist-blue/50",
@@ -181,10 +183,10 @@ export function SpecializedWingsSection({
                         </span>
                       </span>
 
-                      <div className="flex flex-col gap-1">
+                      <div className="flex flex-col gap-1.5">
                         {category && (
                           <span
-                            className={`w-fit px-2.5 py-0.5 rounded font-label text-[10px] font-bold uppercase tracking-[0.14em] ${item.kickerPillClass}`}
+                            className={`w-fit px-3.5 py-1 rounded-lg font-label text-[13px] sm:text-[14px] font-bold uppercase tracking-[0.09em] ${item.kickerPillClass}`}
                           >
                             {category}
                           </span>
